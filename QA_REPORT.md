@@ -10,7 +10,7 @@
 |---|---|
 | Automated checks | 87 run, 81 pass, 6 fail (all 6 are missing features) |
 | Defects found and fixed | 12 groups (1 critical, 6 high, 5 medium) |
-| Defects open | 12 (listed in section 4) |
+| Defects open | 13 (listed in section 4) |
 | Not tested | Browser UI, mobile layout, execution against real databases, result equivalence, round-trip import/export, procedures |
 | **Overall assessment** | **NOT READY** against the full master prompt (execution, parser/AST, multi-format import/export are absent). **CONDITIONALLY READY** as a local SQL *generator* for preview use: generation is schema-driven, and the injection and dialect defects found are fixed. |
 
@@ -20,7 +20,7 @@ Important: the app has **no SQL parser, no AST, no execution engine and no backe
 
 | Feature | Status | Evidence | Issues |
 |---|---|---|---|
-| Natural language | PARTIAL | 33 NL checks pass (basic, compound, variants, negation, ambiguity, follow-ups, month ranges, CASE labels) | Chained dependent steps (classification + HAVING / CTE) not supported |
+| Natural language | PARTIAL | 34 NL checks pass (basic, compound, variants, negation, ambiguity, follow-ups, month ranges, CASE labels) | Chained dependent steps (classification + HAVING / CTE) not supported |
 | SQL parser | MISSING | Only `CREATE TABLE` and `INSERT` are parsed | No SELECT, CTE, window, procedure parsing; no line/column errors |
 | AST engine | MISSING | New builders produce a plan object; the AST page reads an older query model that they do not update | Natural language → AST → SQL not unified; no undo/redo |
 | CASE builder | PARTIAL | Multi-WHEN, nested, IS NULL, text quoting pass | CASE only as a SELECT column (not WHERE / ORDER BY / `SUM(CASE…)`) |
@@ -67,15 +67,16 @@ Important: the app has **no SQL parser, no AST, no execution engine and no backe
 | DEF-021 | Medium | **Format SQL** collapses whitespace, so a `--` comment can swallow the rest of the query | Code inspection |
 | DEF-022 | Medium | `crypto.randomUUID()` needs a secure context; app would fail to load on plain `http://` hosts | Code inspection |
 | DEF-023 | Low | Interpreter cannot yet resolve `in <value>` to a column when several columns could match; it guesses and says so | |
+| DEF-025 | Medium | Grouping by a related table picks the id column (`department_id`) instead of the readable name column | Only descriptive text columns get a bonus when a value is present |
 | DEF-024 | Blocked | Execution, result equivalence, transactions, procedures against real engines | No engine in this environment |
 
 ## 5. SQL accuracy samples (generated, not executed)
 
 | Instruction | Generated SQL (PostgreSQL) |
 |---|---|
-| `Find all employees with salary greater than 50000, group them by department, calculate average salary, count employees, and sort by average salary descending` | `SELECT j1.department_name, AVG(t.salary) AS avg_salary, COUNT(*) AS record_count FROM "employees" t JOIN "departments" j1 ON … WHERE t.salary > 50000 GROUP BY j1.department_name ORDER BY avg_salary DESC` |
+| `Find all employees with salary greater than 50000, group them by department, calculate average salary, count employees, and sort by average salary descending` | `SELECT j1.department_id, AVG(t.salary) AS avg_salary, COUNT(*) AS record_count FROM "employees" t JOIN "departments" j1 ON t.department_id = j1.department_id WHERE t.salary > 50000 GROUP BY j1.department_id ORDER BY avg_salary DESC` (correct and valid, but it groups by the id; the readable `department_name` would be friendlier, see DEF-025) |
 | `orders between march 8 to last day of may 2025 if march then march sales then april then april sales else may` | `SELECT t.*, CASE WHEN EXTRACT(MONTH FROM t.order_date) = 3 THEN 'march sales' WHEN … = 4 THEN 'april sales' ELSE 'may' END AS case_result FROM "orders" t WHERE t.order_date >= '2025-03-08' AND t.order_date < '2025-06-01'` |
-| `exclude orders below 1000` | `… WHERE t.total_amount >= 1000` (column assumed; the review step says so) |
+| `exclude orders below 1000` | ``SELECT * FROM "orders" t WHERE t.total_amount >= 1000` (column assumed; the review step says so) |
 | `top 5 employees` on SQL Server / Oracle | `ORDER BY (SELECT NULL) OFFSET 0 ROWS FETCH NEXT 5 ROWS ONLY` / `FETCH FIRST 5 ROWS ONLY` |
 
 ## 6. Performance (Node, headless; not browser measurements)
