@@ -76,7 +76,7 @@ Important: the app has **no SQL parser, no AST, no execution engine and no backe
 |---|---|
 | `Find all employees with salary greater than 50000, group them by department, calculate average salary, count employees, and sort by average salary descending` | `SELECT j1.department_id, AVG(t.salary) AS avg_salary, COUNT(*) AS record_count FROM "employees" t JOIN "departments" j1 ON t.department_id = j1.department_id WHERE t.salary > 50000 GROUP BY j1.department_id ORDER BY avg_salary DESC` (correct and valid, but it groups by the id; the readable `department_name` would be friendlier, see DEF-025) |
 | `orders between march 8 to last day of may 2025 if march then march sales then april then april sales else may` | `SELECT t.*, CASE WHEN EXTRACT(MONTH FROM t.order_date) = 3 THEN 'march sales' WHEN … = 4 THEN 'april sales' ELSE 'may' END AS case_result FROM "orders" t WHERE t.order_date >= '2025-03-08' AND t.order_date < '2025-06-01'` |
-| `exclude orders below 1000` | ``SELECT * FROM "orders" t WHERE t.total_amount >= 1000` (column assumed; the review step says so) |
+| `exclude orders below 1000` | `SELECT * FROM "orders" t WHERE t.total_amount >= 1000` (column assumed; the review step says so) |
 | `top 5 employees` on SQL Server / Oracle | `ORDER BY (SELECT NULL) OFFSET 0 ROWS FETCH NEXT 5 ROWS ONLY` / `FETCH FIRST 5 ROWS ONLY` |
 
 ## 6. Performance (Node, headless; not browser measurements)
