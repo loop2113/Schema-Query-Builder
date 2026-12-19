@@ -1,0 +1,524 @@
+[
+ {
+  "area": "NL-basic",
+  "name": "salary > 50000",
+  "ok": true,
+  "info": "SELECT * FROM \"employees\" t WHERE t.salary > 50000;"
+ },
+ {
+  "area": "NL-basic",
+  "name": "find Tyler in name",
+  "ok": true,
+  "info": "SELECT * FROM \"employees\" t WHERE LOWER(t.first_name) LIKE '%tyler%';"
+ },
+ {
+  "area": "NL-basic",
+  "name": "names containing Tyler",
+  "ok": true,
+  "info": "SELECT * FROM \"employees\" t WHERE LOWER(t.first_name) LIKE '%tyler%';"
+ },
+ {
+  "area": "NL-basic",
+  "name": "sort desc",
+  "ok": true,
+  "info": "SELECT * FROM \"employees\" t ORDER BY t.salary DESC;"
+ },
+ {
+  "area": "NL-basic",
+  "name": "sort asc",
+  "ok": true,
+  "info": "SELECT * FROM \"employees\" t ORDER BY t.salary ASC;"
+ },
+ {
+  "area": "NL-basic",
+  "name": "count",
+  "ok": true,
+  "info": "SELECT COUNT(*) AS record_count FROM \"employees\" t;"
+ },
+ {
+  "area": "NL-basic",
+  "name": "average salary",
+  "ok": true,
+  "info": "SELECT AVG(t.salary) AS avg_salary FROM \"employees\" t;"
+ },
+ {
+  "area": "NL-basic",
+  "name": "avg per department",
+  "ok": true,
+  "info": "SELECT j1.department_id, AVG(t.salary) AS avg_salary FROM \"employees\" t JOIN \"departments\" j1 ON t.department_id = j1.department_id GROUP BY j1.department_id;"
+ },
+ {
+  "area": "NL-basic",
+  "name": "group by department (no aggregate)",
+  "ok": true,
+  "info": "SELECT j1.department_id, COUNT(*) AS record_count FROM \"employees\" t JOIN \"departments\" j1 ON t.department_id = j1.department_id GROUP BY j1.department_id;"
+ },
+ {
+  "area": "NL-basic",
+  "name": "only name and email",
+  "ok": true,
+  "info": "SELECT t.first_name, t.email FROM \"employees\" t;"
+ },
+ {
+  "area": "NL-compound",
+  "name": "filter+group+avg+count+sort",
+  "ok": true,
+  "info": "SELECT j1.department_id, AVG(t.salary) AS avg_salary, COUNT(*) AS record_count FROM \"employees\" t JOIN \"departments\" j1 ON t.department_id = j1.department_id WHERE t.salary > 50000 GROUP BY j1.department_id ORDER BY avg_salary DES"
+ },
+ {
+  "area": "NL-chained",
+  "name": "dependent steps",
+  "ok": false,
+  "info": "SELECT j1.customer_id, SUM(t.total_amount) AS sum_total_amount FROM \"orders\" t JOIN \"customers\" j1 ON t.customer_id = j1.customer_id WHERE LOWER(t.order_status) = 'completed' GROUP BY j1.customer_id ORDER BY sum_total_amount DESC;"
+ },
+ {
+  "area": "NL-ambiguous",
+  "name": "find recent records",
+  "ok": true,
+  "info": "I didn't recognise a table name, so I used \"employees\". Change it below if that's wrong. Needs clarification — \"recent\": Which date column, and how far back counts as \"recent\" (for example the last 30 days)? Words I did not use: r"
+ },
+ {
+  "area": "NL-ambiguous",
+  "name": "get high-value customers",
+  "ok": true,
+  "info": "Needs clarification — \"high-value\": What amount or measure makes something \"high-value\" (give a threshold)? Words I did not use: high-value."
+ },
+ {
+  "area": "NL-ambiguous",
+  "name": "show active employees",
+  "ok": true,
+  "info": "Needs confirmation: I assumed \"active\" means employment_status = 'active'. Confirm which value your data uses."
+ },
+ {
+  "area": "NL-ambiguous",
+  "name": "find similar names",
+  "ok": true,
+  "info": "No table name found, so I picked \"employees\" because its columns match your words. Change it below if that's wrong. Needs clarification — \"similar\": Similar by which column, and how close (starts with, contains, spelling)? Words I"
+ },
+ {
+  "area": "NL-ambiguous",
+  "name": "get the top-performing department",
+  "ok": true,
+  "info": "Needs clarification — \"top-performing\": Performing by which measure (revenue, count, rating…) and how many results do you want? Words I did not use: top-performing."
+ },
+ {
+  "area": "NL-ambiguous",
+  "name": "show the previous period",
+  "ok": true,
+  "info": "I didn't recognise a table name, so I used \"employees\". Change it below if that's wrong. Needs clarification — \"previous\": Previous compared to which period and which date column? Words I did not use: previous, period."
+ },
+ {
+  "area": "NL-variants",
+  "name": "sort by descending salary",
+  "ok": true,
+  "info": "SELECT * FROM \"employees\" t ORDER BY t.salary DESC;"
+ },
+ {
+  "area": "NL-variants",
+  "name": "order salary from highest to lowest",
+  "ok": true,
+  "info": "SELECT * FROM \"employees\" t ORDER BY t.salary DESC;"
+ },
+ {
+  "area": "NL-variants",
+  "name": "show highest salaries first",
+  "ok": true,
+  "info": "SELECT * FROM \"employees\" t ORDER BY t.salary DESC;"
+ },
+ {
+  "area": "NL-variants",
+  "name": "arrange employees by salary in descending order",
+  "ok": true,
+  "info": "SELECT * FROM \"employees\" t ORDER BY t.salary DESC;"
+ },
+ {
+  "area": "NL-negative",
+  "name": "exclude inactive",
+  "ok": true,
+  "info": "SELECT * FROM \"employees\" t WHERE LOWER(t.employment_status) <> 'inactive';"
+ },
+ {
+  "area": "NL-negative",
+  "name": "no NULL values",
+  "ok": true,
+  "info": "SELECT * FROM \"employees\" t WHERE t.salary IS NOT NULL;"
+ },
+ {
+  "area": "NL-negative",
+  "name": "remove duplicate customers",
+  "ok": true,
+  "info": "SELECT DISTINCT * FROM \"customers\" t;"
+ },
+ {
+  "area": "NL-negative",
+  "name": "exclude orders below 1000",
+  "ok": true,
+  "info": "SELECT * FROM \"orders\" t WHERE t.total_amount >= 1000;"
+ },
+ {
+  "area": "NL-negative",
+  "name": "except HR",
+  "ok": true,
+  "info": "SELECT t.* FROM \"employees\" t JOIN \"departments\" j1 ON t.department_id = j1.department_id WHERE LOWER(j1.department_name) <> 'hr';"
+ },
+ {
+  "area": "NL-nospace",
+  "name": "sal>50k",
+  "ok": true,
+  "info": "SELECT * FROM \"employees\" t WHERE t.salary > 50000;"
+ },
+ {
+  "area": "NL-conversation",
+  "name": "follow-up \"only …\" adds to the previous query",
+  "ok": true,
+  "info": "merge of two instructions"
+ },
+ {
+  "area": "NL-conversation",
+  "name": "\"actually, make it ascending\" updates the sort",
+  "ok": true,
+  "info": "follow-up flips ORDER BY"
+ },
+ {
+  "area": "NL-conversation",
+  "name": "\"employees in HR\" (value without column)",
+  "ok": true,
+  "info": "SELECT t.* FROM \"employees\" t JOIN \"departments\" j1 ON t.department_id = j1.department_id WHERE LOWER(j1.department_name) = 'hr';"
+ },
+ {
+  "area": "Schema",
+  "name": "A: own tables",
+  "ok": true,
+  "info": "SELECT * FROM \"staff\" t WHERE t.pay > 50000;"
+ },
+ {
+  "area": "Schema",
+  "name": "B: own tables",
+  "ok": true,
+  "info": "SELECT * FROM \"products\" t WHERE t.price > 20;"
+ },
+ {
+  "area": "Schema",
+  "name": "C: own tables + date",
+  "ok": true,
+  "info": "SELECT * FROM \"transactions\" t WHERE t.amount > 500 AND t.txn_date >= date_trunc('month', CURRENT_DATE) - INTERVAL '1 month' AND t.txn_date < date_trunc('month', CURRENT_DATE);"
+ },
+ {
+  "area": "Schema",
+  "name": "no metadata bleed after switching back",
+  "ok": true,
+  "info": "SELECT * FROM \"staff\" t;"
+ },
+ {
+  "area": "Schema",
+  "name": "no hardcoded demo names in interpreter",
+  "ok": true,
+  "info": "static scan of interpret()..anc()"
+ },
+ {
+  "area": "CASE",
+  "name": "multi-WHEN order + ELSE",
+  "ok": true,
+  "info": "SELECT CASE WHEN t.salary >= 100000 THEN 'High' WHEN t.salary >= 50000 THEN 'Medium' ELSE 'Entry' END AS band FROM \"employees\" t;"
+ },
+ {
+  "area": "CASE",
+  "name": "nested CASE balanced",
+  "ok": true,
+  "info": "SELECT CASE WHEN t.job_title = 'IT' THEN CASE WHEN t.salary > 50000 THEN 'Senior IT' ELSE 'Junior IT' END ELSE 'Other Department' END AS x FROM \"employees\" t;"
+ },
+ {
+  "area": "CASE",
+  "name": "text literal quoting + IS NULL",
+  "ok": true,
+  "info": "SELECT CASE WHEN t.employment_status = 'Active' THEN 'Available' WHEN t.salary IS NULL THEN 'n/a' ELSE NULL END AS x FROM \"employees\" t;"
+ },
+ {
+  "area": "CASE",
+  "name": "CASE inside WHERE / ORDER BY / SUM(CASE…)",
+  "ok": false,
+  "info": "MISSING: CASE can only be added as a SELECT column"
+ },
+ {
+  "area": "JOIN",
+  "name": "multi + CROSS (no ON)",
+  "ok": true,
+  "info": "SELECT * FROM \"employees\" t LEFT JOIN \"departments\" j1 ON t.department_id = j1.department_id CROSS JOIN \"customers\" j2;"
+ },
+ {
+  "area": "JOIN",
+  "name": "self join aliases",
+  "ok": true,
+  "info": "SELECT * FROM \"employees\" t INNER JOIN \"employees\" j1 ON t.employee_id = j1.employee_id;"
+ },
+ {
+  "area": "JOIN",
+  "name": "FULL OUTER JOIN is not emitted for MySQL",
+  "ok": true,
+  "info": "SELECT * FROM \"employees\" t INNER JOIN \"employees\" j1 ON t.employee_id = j1.employee_id;"
+ },
+ {
+  "area": "JOIN",
+  "name": "SEMI / ANTI joins, composite-key ON",
+  "ok": false,
+  "info": "MISSING: only INNER/LEFT/RIGHT/FULL/CROSS with a single ON pair"
+ },
+ {
+  "area": "Dialect",
+  "name": "row limit: postgres",
+  "ok": true,
+  "info": "SELECT * FROM \"employees\" t LIMIT 5;"
+ },
+ {
+  "area": "Dialect",
+  "name": "row limit: mysql",
+  "ok": true,
+  "info": "SELECT * FROM `employees` t LIMIT 5;"
+ },
+ {
+  "area": "Dialect",
+  "name": "row limit: sqlite",
+  "ok": true,
+  "info": "SELECT * FROM \"employees\" t LIMIT 5;"
+ },
+ {
+  "area": "Dialect",
+  "name": "row limit: sqlserver",
+  "ok": true,
+  "info": "SELECT * FROM [employees] t ORDER BY (SELECT NULL) OFFSET 0 ROWS FETCH NEXT 5 ROWS ONLY;"
+ },
+ {
+  "area": "Dialect",
+  "name": "row limit: oracle",
+  "ok": true,
+  "info": "SELECT * FROM \"employees\" t FETCH FIRST 5 ROWS ONLY;"
+ },
+ {
+  "area": "Dialect",
+  "name": "row limit: db2",
+  "ok": true,
+  "info": "SELECT * FROM \"employees\" t FETCH FIRST 5 ROWS ONLY;"
+ },
+ {
+  "area": "Dialect",
+  "name": "date arithmetic pattern: postgres (not executed)",
+  "ok": true,
+  "info": "SELECT * FROM \"employees\" t WHERE t.hire_date >= date_trunc('month', CURRENT_DATE) - INTERVAL '1 month' AND t.hire_date < date_trunc('month', CURRENT_DATE);"
+ },
+ {
+  "area": "Dialect",
+  "name": "date arithmetic pattern: mysql (not executed)",
+  "ok": true,
+  "info": "SELECT * FROM `employees` t WHERE t.hire_date >= DATE_ADD(DATE_SUB(CURDATE(), INTERVAL DAYOFMONTH(CURDATE())-1 DAY), INTERVAL -1 MONTH) AND t.hire_date < DATE_SUB(CURDATE(), INTERVAL DAYOFMONTH(CURDATE())-1 DAY);"
+ },
+ {
+  "area": "Dialect",
+  "name": "date arithmetic pattern: sqlserver (not executed)",
+  "ok": true,
+  "info": "SELECT * FROM [employees] t WHERE t.hire_date >= DATEADD(month,-1,DATEFROMPARTS(YEAR(GETDATE()),MONTH(GETDATE()),1)) AND t.hire_date < DATEFROMPARTS(YEAR(GETDATE()),MONTH(GETDATE()),1);"
+ },
+ {
+  "area": "Dialect",
+  "name": "date arithmetic pattern: sqlite (not executed)",
+  "ok": true,
+  "info": "SELECT * FROM \"employees\" t WHERE t.hire_date >= date('now','start of month','-1 month') AND t.hire_date < date('now','start of month');"
+ },
+ {
+  "area": "Dialect",
+  "name": "date arithmetic pattern: oracle (not executed)",
+  "ok": true,
+  "info": "SELECT * FROM \"employees\" t WHERE t.hire_date >= ADD_MONTHS(TRUNC(SYSDATE,'MM'),-1) AND t.hire_date < TRUNC(SYSDATE,'MM');"
+ },
+ {
+  "area": "Dialect",
+  "name": "date arithmetic pattern: db2 (not executed)",
+  "ok": true,
+  "info": "SELECT * FROM \"employees\" t WHERE t.hire_date >= (CURRENT DATE - (DAY(CURRENT DATE)-1) DAYS) - 1 MONTHS AND t.hire_date < (CURRENT DATE - (DAY(CURRENT DATE)-1) DAYS);"
+ },
+ {
+  "area": "Security",
+  "name": "IN-list injection rejected/escaped",
+  "ok": true,
+  "info": "x IN ('1); DROP TABLE t; --')"
+ },
+ {
+  "area": "Security",
+  "name": "BETWEEN injection rejected/escaped",
+  "ok": true,
+  "info": "x BETWEEN 1 AND '2; DROP TABLE t'"
+ },
+ {
+  "area": "Security",
+  "name": "identifier quote escaping",
+  "ok": true,
+  "info": "\"a\"\"b\""
+ },
+ {
+  "area": "Security",
+  "name": "value with apostrophe is escaped",
+  "ok": true,
+  "info": "SELECT * FROM \"employees\" t WHERE LOWER(t.first_name) = 'o''brien';"
+ },
+ {
+  "area": "Security",
+  "name": "LIKE wildcard escaped",
+  "ok": true,
+  "info": "SELECT * FROM \"employees\" t WHERE LOWER(t.first_name) LIKE '%100!%%' ESCAPE '!';"
+ },
+ {
+  "area": "Security",
+  "name": "stacked statement not emitted",
+  "ok": true,
+  "info": "SELECT * FROM \"employees\" t WHERE LOWER(t.first_name) = 'x drop table employees';"
+ },
+ {
+  "area": "Security",
+  "name": "output HTML escaping",
+  "ok": true,
+  "info": "&lt;img src=x onerror=alert(1)&gt;"
+ },
+ {
+  "area": "Security",
+  "name": "corrupted localStorage does not crash",
+  "ok": true,
+  "info": "undefined"
+ },
+ {
+  "area": "Security",
+  "name": "Content-Security-Policy present",
+  "ok": true,
+  "info": "no CSP meta tag"
+ },
+ {
+  "area": "Security",
+  "name": "destructive SQL flagged by validator",
+  "ok": true,
+  "info": "[\"Destructive statement detected. Require explicit approval and a transaction in production.\"]"
+ },
+ {
+  "area": "Parser",
+  "name": "validator ignores parentheses inside strings",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "area": "Parser",
+  "name": "real SQL parser / AST (SELECT, CTE, window, UNION…)",
+  "ok": true,
+  "info": "MISSING: only CREATE TABLE is parsed; validator is regex based"
+ },
+ {
+  "area": "Import",
+  "name": "2 tables, inline FK, comments, ENGINE suffix",
+  "ok": true,
+  "info": "{\"r\":{\"tables\":2,\"rows\":1,\"relations\":1},\"t\":[\"d:id/PK|name\",\"a:id/PK|nm\"],\"rel\":1,\"rows\":{\"d\":1}}"
+ },
+ {
+  "area": "Import",
+  "name": "INSERT without column list",
+  "ok": true,
+  "info": "{\"r\":{\"tables\":1,\"rows\":2,\"relations\":0},\"t\":[\"d:id|name\"],\"rel\":0,\"rows\":{\"d\":2}}"
+ },
+ {
+  "area": "Import",
+  "name": "ALTER TABLE ADD FOREIGN KEY",
+  "ok": true,
+  "info": "{\"r\":{\"tables\":2,\"rows\":0,\"relations\":1},\"t\":[\"d:id\",\"a:id|d_id/FK\"],\"rel\":1,\"rows\":{}}"
+ },
+ {
+  "area": "Import",
+  "name": "composite PRIMARY KEY flagged",
+  "ok": true,
+  "info": "{\"r\":{\"tables\":1,\"rows\":0,\"relations\":0},\"t\":[\"a:x/PK|y/PK\"],\"rel\":0,\"rows\":{}}"
+ },
+ {
+  "area": "Import",
+  "name": "backtick / schema-qualified names",
+  "ok": true,
+  "info": "{\"r\":{\"tables\":1,\"rows\":0,\"relations\":0},\"t\":[\"users:id|name\"],\"rel\":0,\"rows\":{}}"
+ },
+ {
+  "area": "Import",
+  "name": "invalid / no-CREATE file reports an error",
+  "ok": true,
+  "info": "ERR No CREATE TABLE statements were detected."
+ },
+ {
+  "area": "Import",
+  "name": "semicolon inside string value",
+  "ok": true,
+  "info": "{\"r\":{\"tables\":1,\"rows\":1,\"relations\":0},\"t\":[\"t:a\"],\"rel\":0,\"rows\":{\"t\":1}}"
+ },
+ {
+  "area": "Import",
+  "name": "CSV / JSON / XML / Excel formats",
+  "ok": false,
+  "info": "XML and Excel import are MISSING (SQL/JSON/CSV only)"
+ },
+ {
+  "area": "Export",
+  "name": "CSV / XML / Excel / data-only exports",
+  "ok": false,
+  "info": "MISSING: export is SQL text or JSON (schemas/project) only; row data is not exported"
+ },
+ {
+  "area": "Perf",
+  "name": "interpret+plan on 500 tables x 20 cols: 33.0 ms/query",
+  "ok": true,
+  "info": "node v22.23.5"
+ },
+ {
+  "area": "Perf",
+  "name": "type-ahead over 10,000 columns: 7.4 ms/keystroke",
+  "ok": true,
+  "info": "node v22.23.5"
+ },
+ {
+  "area": "Perf",
+  "name": "import 10,000 INSERT rows: 30 ms, +-2.0 MB heap",
+  "ok": true,
+  "info": "{\"r\":{\"tables\":1,\"rows\":10000,\"relations\":0},\"t\":[\"big:id|name\"],\"rel\":0,\"rows\":{\"big\":10000}}"
+ },
+ {
+  "area": "Perf",
+  "name": "validate 5,000-line SQL: 1.3 ms",
+  "ok": true,
+  "info": "node v22.23.5"
+ },
+ {
+  "area": "Execution",
+  "name": "run generated SQL against a database / result grid",
+  "ok": false,
+  "info": "MISSING: app generates SQL only; no execution engine (all \"equivalent results\" checks are BLOCKED)"
+ },
+ {
+  "area": "Procedures",
+  "name": "dialect-specific stored procedure generation",
+  "ok": true,
+  "info": "PARTIAL: static procedure draft only"
+ },
+ {
+  "area": "Regression",
+  "name": "month range",
+  "ok": true,
+  "info": "SELECT * FROM \"orders\" t WHERE t.order_date >= '2026-03-01' AND t.order_date < '2026-06-01';"
+ },
+ {
+  "area": "Regression",
+  "name": "range + month CASE",
+  "ok": true,
+  "info": "SELECT t.*, CASE WHEN EXTRACT(MONTH FROM t.order_date) = 3 THEN 'march sales' WHEN EXTRACT(MONTH FROM t.order_date) = 4 THEN 'april sales' ELSE 'may' END AS case_result FROM \"orders\" t WHERE t.order_date >= '2025-03-08' AND t.orde"
+ },
+ {
+  "area": "Regression",
+  "name": "salary-band CASE",
+  "ok": true,
+  "info": "SELECT t.*, CASE WHEN t.salary > 80000 THEN 'senior' WHEN t.salary > 50000 THEN 'mid' ELSE 'junior' END AS case_result FROM \"employees\" t;"
+ },
+ {
+  "area": "Regression",
+  "name": "relative date",
+  "ok": true,
+  "info": "SELECT * FROM \"employees\" t WHERE t.hire_date >= date_trunc('month', CURRENT_DATE) - INTERVAL '1 month' AND t.hire_date < date_trunc('month', CURRENT_DATE);"
+ }
+]

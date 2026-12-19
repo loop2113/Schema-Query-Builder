@@ -151,6 +151,16 @@ Known limit syntax issues are listed under **Known limitations** below.
 
 ---
 
+## Testing
+
+```
+node tests/qa.js
+```
+
+Runs 87 automated checks (natural language, schema independence, CASE/JOIN generation, dialects, security, import, performance) and writes `tests/qa-results.json`. See `QA_REPORT.md` for the audit and the open defect list.
+
+---
+
 ## Known limitations
 
 These come from a code audit and are planned improvements:
