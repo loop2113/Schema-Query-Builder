@@ -1,25 +1,27 @@
-# SchemaFlow SQL Studio
+# DataPilot SQL Studio
 
-A single-file, browser-based SQL workspace. Describe what you want in plain English, or use the visual builders, and SchemaFlow generates SQL from the structure of **your own imported database**.
+**Beginner-friendly, guided data exploration with schema recognition and intelligent SQL generation.**
+
+A single-file, browser-based SQL workspace. Describe what you want in plain English, or use the visual builders, and DataPilot generates SQL from the structure of **your own imported database**.
 
 Created by Austin.
 
-- **No install, no server.** Open `schemaflow_sql_studio.html` in a modern browser.
+- **No install, no server.** Open `datapilot_sql_studio.html` in a modern browser.
 - **Local only.** Everything runs in your browser; no data is uploaded anywhere.
 - **Dialects:** PostgreSQL (default), MySQL, SQL Server, SQLite, Oracle, IBM Db2.
 - **Themes:** dark (default) and light, switched with the button in the top bar. Your choice is remembered.
 
-> SchemaFlow generates and inspects SQL. It does **not** connect to or run queries against a database.
+> DataPilot generates and inspects SQL. It does **not** connect to or run queries against a database.
 
 ---
 
 ## Quick start
 
-1. Open `schemaflow_sql_studio.html`.
+1. Open `datapilot_sql_studio.html`.
 2. Pick a database dialect (top right of the page header).
 3. Go to **Import Manager** and load a `.sql`, `.json` or `.csv` file, or keep the built-in sample schema.
 4. Open **SQL Workspace → Natural language**, type an instruction, and press **Interpret**.
-5. Check what SchemaFlow understood, correct anything, then press **Looks right — generate SQL**.
+5. Check what DataPilot understood, correct anything, then press **Looks right — generate SQL**.
 6. Copy the SQL, or send it to the SQL editor, Validator or Export Manager.
 
 ---
@@ -28,6 +30,7 @@ Created by Austin.
 
 | Page | What it does |
 |---|---|
+| **Guided Explorer** | Beginner flow: pick a table, see its columns, types, sample values and relationships, then choose a suggested or custom question. It opens in the review step before any SQL is generated. |
 | **SQL Workspace** | Four tabs: Natural language, Visual builder, SQL editor, Procedure draft. |
 | **Query Builder** | Multiple JOINs, nested CASE expressions and configurable WHERE conditions in one builder. |
 | **SQL Handbook** | Searchable reference of SQL functions with syntax, purpose and per-dialect support. |
@@ -41,6 +44,18 @@ Created by Austin.
 | **SQL Validator** | Basic structural checks (parentheses, CASE/END, destructive statements). |
 | **AST Explorer** | Inspect the shared query model. |
 | **Connections** | Save connection-profile placeholders for a future backend. |
+
+---
+
+## Guided Explorer
+
+For people who are new to SQL or to a database:
+
+1. **Pick a table** from the imported schema.
+2. **See what is inside it**: every column with a type badge (text, number, date), key markers, example values (when rows were imported) and connected tables.
+3. **Ask a question** by clicking a suggestion generated from the schema (count, group, average, top N, last-month dates) or by building one with dropdowns: show rows, filter, count, count per group, average/sum/min/max, top N, date range.
+
+You see the question in plain English with a one-line explanation. **Review & generate SQL** opens the Natural language review step, where recognised tables and columns can be corrected before the SQL is produced.
 
 ---
 
@@ -78,6 +93,9 @@ orders last 30 days
 - **NULL checks:** `with no X`, `without X`, `X is empty / missing`
 - **Numbers:** `50000`, `50k`, `1.5m`, `50,000`
 - **Dates:** today, yesterday, last/this/next week/month/year, last N days/weeks/months/years, in/since/before/after a year
+- **Date ranges and months:** `between march to may 2026`, `from march to may 2026`, `in march 2026`, `since january 2026`, `before march 2026`, `between 2026-03-01 and 2026-05-31`, `between 2025 and 2026`. A month with no year uses the current year; the end month is included in full.
+- **Day-level dates:** `march 8`, `march 8 2025`, `last day of may 2025`, `first day of june`, used in ranges such as `between march 8 to last day of may 2025`.
+- **If / then / else labels (CASE):** `if march then march sales then april then april sales else may`, `if salary above 5000 then high else low`. A bare month name tests the month of the date column; any condition you can write as a filter also works. Rules can be edited in the review step.
 - **Aggregates and shaping:** count, average, sum, min, max, per / group by, sort by, top N, limit
 
 ### Type-ahead suggestions
@@ -177,10 +195,10 @@ Current Chrome, Edge, Firefox and Safari. Serve over HTTPS or open from localhos
 ## Project structure
 
 ```
-schemaflow_sql_studio.html   The entire app: HTML, CSS and JavaScript in one file
+datapilot_sql_studio.html   The entire app: HTML, CSS and JavaScript in one file
 README.md                    This document
 ```
 
 ## Credits
 
-Created by Austin
+Created by Austin.
