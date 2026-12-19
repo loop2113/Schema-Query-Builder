@@ -286,10 +286,10 @@ function interpret(text){
  for(let i=0;i<T.length;i++){const w=T[i];if(w.used||w.q)continue;
   if(['no','without','missing','lacking'].includes(w.low)){const arr=[];for(let j=i+1;j<T.length&&arr.length<2;j++){if(T[j].used||STOP.has(T[j].low)||BND.has(T[j].low))break;arr.push(j)}
    if(arr.length){let r=null,u=arr;for(let l=arr.length;l>0&&!r;l--){u=arr.slice(0,l);r=resolveCol(u.flatMap(j=>T[j].low.split('_')),main,I)}w.used=true;u.forEach(j=>T[j].used=true);add({op:'IS NULL',...fromR(r,u.map(j=>T[j].raw).join(' '),main.name)});i=u[u.length-1];continue}}
-  const d=dateAt(T,i);if(d){for(let k=0;k<d.n;k++)T[i+k].used=true;const t=term(T,i,main,I,null,'date');let col=t.r,note='';if(t.r)t.idxs.forEach(j=>T[j].used=true);
+  let d=rangeAt(T,i)||dateAt(T,i);if(d&&d.yy){const t0=term(T,i,main,I,null);if(t0.r&&t0.r.c.kind==='num')d=null}if(d){for(let k=0;k<d.n;k++)T[i+k].used=true;const t=term(T,i,main,I,null,'date');let col=t.r,note='';if(t.r)t.idxs.forEach(j=>T[j].used=true);
    else{const dc=main.cols.filter(c=>c.kind==='date');if(dc.length){col={t:main,c:dc[0],alts:dc.slice(1).map(c=>({t:main,c}))};note=`No date column was named, so I used ${dc[0].name}.`}}
    const b=fromR(col,'date',main.name);add({kind:'date',spec:d.spec,...b,note:note||b.note});i+=d.n-1;continue}
-  if(w.low==='between'&&T[i+1]&&T[i+2]?.low==='and'&&T[i+3]){const a=mk([T[i+1]]),c=mk([T[i+3]]),t=term(T,i,main,I,a);[0,1,2,3].forEach(k=>T[i+k].used=true);if(t.r)t.idxs.forEach(j=>T[j].used=true);add({op:'BETWEEN',v:`${a.text} AND ${c.text}`,...fromR(t.r,t.idxs.map(j=>T[j].raw).join(' ')||'value',main.name)});i+=3;continue}
+  if(w.low==='between'&&T[i+1]&&['and','to'].includes(T[i+2]?.low)&&T[i+3]){const a=mk([T[i+1]]),c=mk([T[i+3]]),t=term(T,i,main,I,a);[0,1,2,3].forEach(k=>T[i+k].used=true);if(t.r)t.idxs.forEach(j=>T[j].used=true);add({op:'BETWEEN',v:`${a.text} AND ${c.text}`,...fromR(t.r,t.idxs.map(j=>T[j].raw).join(' ')||'value',main.name)});i+=3;continue}
   const m=mop(T,i);if(m){const vv=valAt(T,i+m.len);if(!vv.toks.length)continue;const v=mk(vv.toks);let op=m.op;const t=term(T,i,main,I,v);
    if(!t.idxs.length&&op==='=')continue;
    if(!v.num&&['null','empty','missing','blank','none'].includes(v.text.toLowerCase())&&(op==='='||op==='<>'))op=op==='='?'IS NULL':'IS NOT NULL';
@@ -304,6 +304,19 @@ function interpret(text){
   else if(['sort','order','sorted','ordered','rank'].includes(l)){w.used=true;const r=after(T,i+1,main,I);if(r)ob={...refOf(r),dir:/desc|highest|largest|biggest/.test(T.slice(i+1,i+5).map(x=>x.low).join(' '))?'DESC':'ASC'}}});
  const ign=T.filter(w=>!w.used&&!w.q&&!STOP.has(w.low)&&!BND.has(w.low)).map(w=>w.raw);if(ign.length)notes.push(`Words I did not use: ${ign.join(', ')}.`);
  return{sid:schema().id,text,table:main.name,filters:F,agg,group:gb,order:ob,limit:lim,notes}}
+const MFULL=['january','february','march','april','may','june','july','august','september','october','november','december'];
+const mIdx=w=>MFULL.findIndex(f=>w===f||w===f.slice(0,3)||(w==='sept'&&f==='september'));
+const iso=(y,m,d)=>new Date(Date.UTC(y,m,d)).toISOString().slice(0,10);
+function parsePer(T,j){const a=T[j];if(!a||a.q)return null;let m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(a.low);if(m){const y=+m[1],mo=+m[2]-1,d=+m[3];return{n:1,y,mo,s:iso(y,mo,d),e:iso(y,mo,d+1),unit:'d'}}
+ const mi=mIdx(a.low);if(mi>=0){const b=T[j+1];if(b&&/^(19|20)\d\d$/.test(b.low)){const y=+b.low;return{n:2,y,mo:mi,s:iso(y,mi,1),e:iso(y,mi+1,1),unit:'m'}}return{n:1,y:null,mo:mi,unit:'m'}}
+ if(/^(19|20)\d\d$/.test(a.low)){const y=+a.low;return{n:1,y,mo:0,s:iso(y,0,1),e:iso(y+1,0,1),unit:'y'}}return null}
+const fixY=(p,y)=>{p.y=y;p.s=iso(y,p.mo,1);p.e=iso(y,p.mo+1,1)};
+function parseRange(T,j){const p1=parsePer(T,j);if(!p1)return null;const k=j+p1.n;if(!['and','to','until','through','-','\u2013'].includes(T[k]?.low))return null;const p2=parsePer(T,k+1);if(!p2)return null;const cy=new Date().getFullYear();
+ if(p2.y==null)fixY(p2,p1.y??cy);if(p1.y==null)fixY(p1,p2.y-(p1.mo>p2.mo?1:0));return{n:k+1+p2.n-j,from:p1.s,to:p2.e,yy:p1.unit==='y'&&p2.unit==='y'}}
+function rangeAt(T,i){const w=T[i];if(w.q)return null;
+ if(w.low==='between'||w.low==='from'){const r=parseRange(T,i+1);return r?{n:1+r.n,spec:{t:'x',f:r.from,to:r.to},yy:r.yy}:null}
+ const pre=['in','during','of','since','before','after'].includes(w.low)?w.low:null,p=parsePer(T,pre?i+1:i);if(!p||p.unit==='y'||!(pre||p.n===2))return null;if(p.y==null)fixY(p,new Date().getFullYear());
+ return{n:(pre?1:0)+p.n,spec:{t:'x',f:pre==='before'?null:pre==='after'?p.e:p.s,to:pre==='since'||pre==='after'?null:pre==='before'?p.s:p.e}}}
 function anc(u,k){const d=state.dialect,s=k<0?'-':'+',a=Math.abs(k),wk=u==='week'?7:1;
  if(d==='postgres')return u==='day'?(k?`CURRENT_DATE ${s} INTERVAL '${a} day'`:'CURRENT_DATE'):`date_trunc('${u}', CURRENT_DATE)`+(k?` ${s} INTERVAL '${a} ${u}'`:'');
  if(d==='mysql'){const b={day:'CURDATE()',month:'DATE_SUB(CURDATE(), INTERVAL DAYOFMONTH(CURDATE())-1 DAY)',year:'MAKEDATE(YEAR(CURDATE()),1)',week:'DATE_SUB(CURDATE(), INTERVAL WEEKDAY(CURDATE()) DAY)'}[u];return k?`DATE_ADD(${b}, INTERVAL ${k} ${u.toUpperCase()})`:b}
@@ -311,8 +324,8 @@ function anc(u,k){const d=state.dialect,s=k<0?'-':'+',a=Math.abs(k),wk=u==='week
  if(d==='sqlite'){const m={day:"'now'",month:"'now','start of month'",year:"'now','start of year'",week:"'now','-6 days','weekday 1'"}[u];return `date(${m}${k?`,'${k*wk} ${u==='week'?'day':u}'`:''})`}
  if(d==='oracle'){const b={day:'TRUNC(SYSDATE)',month:"TRUNC(SYSDATE,'MM')",year:"TRUNC(SYSDATE,'YYYY')",week:"TRUNC(SYSDATE,'IW')"}[u];return !k?b:u==='month'?`ADD_MONTHS(${b},${k})`:u==='year'?`ADD_MONTHS(${b},${12*k})`:`${b} ${s} ${a*wk}`}
  const b={day:'CURRENT DATE',month:'(CURRENT DATE - (DAY(CURRENT DATE)-1) DAYS)',year:'(CURRENT DATE - (DAYOFYEAR(CURRENT DATE)-1) DAYS)',week:'(CURRENT DATE - (DAYOFWEEK_ISO(CURRENT DATE)-1) DAYS)'}[u];return k?`${b} ${s} ${a*wk} ${u==='week'?'DAY':u.toUpperCase()}S`:b}
-function dateSQL(c,s){if(s.t==='r')return `${c} >= ${anc('day',-s.n*({day:1,week:7,month:30,year:365}[s.u]))}`;if(s.t==='p')return `${c} >= ${anc(s.u,s.k)} AND ${c} < ${anc(s.u,s.k+1)}`;const y=s.y;return s.c==='before'?`${c} < '${y}-01-01'`:s.c==='since'?`${c} >= '${y}-01-01'`:s.c==='after'?`${c} >= '${y+1}-01-01'`:`${c} >= '${y}-01-01' AND ${c} < '${y+1}-01-01'`}
-function dateText(s){if(s.t==='r')return `within the last ${s.n} ${s.u}(s) (month ≈ 30 days, year ≈ 365)`;if(s.t==='p')return s.u==='day'?(s.k?'yesterday':'today'):`in the ${s.k<0?'previous':s.k>0?'next':'current'} ${s.u}`;return {before:'before',since:'from',after:'after'}[s.c]?`${{before:'before',since:'from',after:'after'}[s.c]} ${s.y}${s.c==='after'?' (from '+(s.y+1)+')':''}`:`during ${s.y}`}
+function dateSQL(c,s){if(s.t==='x')return[s.f&&`${c} >= '${s.f}'`,s.to&&`${c} < '${s.to}'`].filter(Boolean).join(' AND ');if(s.t==='r')return `${c} >= ${anc('day',-s.n*({day:1,week:7,month:30,year:365}[s.u]))}`;if(s.t==='p')return `${c} >= ${anc(s.u,s.k)} AND ${c} < ${anc(s.u,s.k+1)}`;const y=s.y;return s.c==='before'?`${c} < '${y}-01-01'`:s.c==='since'?`${c} >= '${y}-01-01'`:s.c==='after'?`${c} >= '${y+1}-01-01'`:`${c} >= '${y}-01-01' AND ${c} < '${y+1}-01-01'`}
+function dateText(s){if(s.t==='x'){const last=s.to?new Date(Date.parse(s.to)-864e5).toISOString().slice(0,10):'';return s.f&&s.to?`from ${s.f} to ${last} (inclusive)`:s.f?`on or after ${s.f}`:`before ${s.to}`}if(s.t==='r')return `within the last ${s.n} ${s.u}(s) (month ≈ 30 days, year ≈ 365)`;if(s.t==='p')return s.u==='day'?(s.k?'yesterday':'today'):`in the ${s.k<0?'previous':s.k>0?'next':'current'} ${s.u}`;return {before:'before',since:'from',after:'after'}[s.c]?`${{before:'before',since:'from',after:'after'}[s.c]} ${s.y}${s.c==='after'?' (from '+(s.y+1)+')':''}`:`during ${s.y}`}
 const lk=(v,m)=>`'${m==='END'||m==='LIKE'?'%':''}${v.toLowerCase().replace(/'/g,"''")}${m==='START'||m==='LIKE'?'%':''}'`;
 function fSQL(f,a){const c=`${a}.${f.column}`;if(f.kind==='date')return dateSQL(c,f.spec);const k=colKind(f.table,f.column),V=x=>{const n=mk([{raw:String(x).trim()}]);return n.num||(k==='num'&&/^-?\d+(\.\d+)?$/.test(String(x).trim()))?n.text:"'"+String(x).replace(/'/g,"''")+"'"};
  if(f.op==='IS NULL'||f.op==='IS NOT NULL')return `${c} ${f.op}`;if(f.op==='BETWEEN'){const[p,q]=f.v.split(/\s+and\s+/i);return `${c} BETWEEN ${V(p||'')} AND ${V(q||'')}`}

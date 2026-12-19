@@ -93,6 +93,7 @@ orders last 30 days
 - **NULL checks:** `with no X`, `without X`, `X is empty / missing`
 - **Numbers:** `50000`, `50k`, `1.5m`, `50,000`
 - **Dates:** today, yesterday, last/this/next week/month/year, last N days/weeks/months/years, in/since/before/after a year
+- **Date ranges and months:** `between march to may 2026`, `from march to may 2026`, `in march 2026`, `since january 2026`, `before march 2026`, `between 2026-03-01 and 2026-05-31`, `between 2025 and 2026`. A month with no year uses the current year; the end month is included in full.
 - **Aggregates and shaping:** count, average, sum, min, max, per / group by, sort by, top N, limit
 
 ### Type-ahead suggestions
