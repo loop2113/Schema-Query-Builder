@@ -94,6 +94,8 @@ orders last 30 days
 - **Numbers:** `50000`, `50k`, `1.5m`, `50,000`
 - **Dates:** today, yesterday, last/this/next week/month/year, last N days/weeks/months/years, in/since/before/after a year
 - **Date ranges and months:** `between march to may 2026`, `from march to may 2026`, `in march 2026`, `since january 2026`, `before march 2026`, `between 2026-03-01 and 2026-05-31`, `between 2025 and 2026`. A month with no year uses the current year; the end month is included in full.
+- **Day-level dates:** `march 8`, `march 8 2025`, `last day of may 2025`, `first day of june`, used in ranges such as `between march 8 to last day of may 2025`.
+- **If / then / else labels (CASE):** `if march then march sales then april then april sales else may`, `if salary above 5000 then high else low`. A bare month name tests the month of the date column; any condition you can write as a filter also works. Rules can be edited in the review step.
 - **Aggregates and shaping:** count, average, sum, min, max, per / group by, sort by, top N, limit
 
 ### Type-ahead suggestions

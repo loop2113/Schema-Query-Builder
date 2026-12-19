@@ -282,8 +282,9 @@ function interpret(text){
  const I=idx(),T=tok(text);if(!I.length||!T.length)return null;let best=null;
  T.forEach((w,i)=>{if(w.q||STOP.has(w.low)||T[i+1]?.low==='by')return;for(const t of I){const sc=Math.max(...t.toks.map(x=>lex(w.low,x)),lex(w.low,t.name.toLowerCase()));if(sc>=.8&&(!best||sc>best.sc+.001))best={t,sc,i}}});
  const main=best?.t||I.find(t=>t.name===state.query.table)||I[0],notes=[];if(best)T[best.i].used=true;else notes.push(`I didn't recognise a table name, so I used "${main.name}". Change it below if that's wrong.`);
- const F=[],add=o=>F.push({kind:'cmp',table:'',column:'',op:'=',v:'',note:'',...o});
+ let cs=null;const F=[],add=o=>F.push({kind:'cmp',table:'',column:'',op:'=',v:'',note:'',...o});
  for(let i=0;i<T.length;i++){const w=T[i];if(w.used||w.q)continue;
+  if((w.low==='if'||w.low==='when')&&T.slice(i+1).some(x=>x.low==='then')){cs=parseCase(T,i,main,I,F);for(let k=i;k<T.length;k++)T[k].used=true;break}
   if(['no','without','missing','lacking'].includes(w.low)){const arr=[];for(let j=i+1;j<T.length&&arr.length<2;j++){if(T[j].used||STOP.has(T[j].low)||BND.has(T[j].low))break;arr.push(j)}
    if(arr.length){let r=null,u=arr;for(let l=arr.length;l>0&&!r;l--){u=arr.slice(0,l);r=resolveCol(u.flatMap(j=>T[j].low.split('_')),main,I)}w.used=true;u.forEach(j=>T[j].used=true);add({op:'IS NULL',...fromR(r,u.map(j=>T[j].raw).join(' '),main.name)});i=u[u.length-1];continue}}
   let d=rangeAt(T,i)||dateAt(T,i);if(d&&d.yy){const t0=term(T,i,main,I,null);if(t0.r&&t0.r.c.kind==='num')d=null}if(d){for(let k=0;k<d.n;k++)T[i+k].used=true;const t=term(T,i,main,I,null,'date');let col=t.r,note='';if(t.r)t.idxs.forEach(j=>T[j].used=true);
@@ -303,19 +304,24 @@ function interpret(text){
   else if(l==='per'||l==='each'||(l==='group'&&n?.low==='by')){w.used=true;const r=after(T,i+(l==='group'?2:1),main,I);if(r)gb.push(refOf(r))}
   else if(['sort','order','sorted','ordered','rank'].includes(l)){w.used=true;const r=after(T,i+1,main,I);if(r)ob={...refOf(r),dir:/desc|highest|largest|biggest/.test(T.slice(i+1,i+5).map(x=>x.low).join(' '))?'DESC':'ASC'}}});
  const ign=T.filter(w=>!w.used&&!w.q&&!STOP.has(w.low)&&!BND.has(w.low)).map(w=>w.raw);if(ign.length)notes.push(`Words I did not use: ${ign.join(', ')}.`);
- return{sid:schema().id,text,table:main.name,filters:F,agg,group:gb,order:ob,limit:lim,notes}}
+ return{sid:schema().id,text,table:main.name,filters:F,agg,group:gb,order:ob,limit:lim,case:cs,notes}}
 const MFULL=['january','february','march','april','may','june','july','august','september','october','november','december'];
 const mIdx=w=>MFULL.findIndex(f=>w===f||w===f.slice(0,3)||(w==='sept'&&f==='september'));
 const iso=(y,m,d)=>new Date(Date.UTC(y,m,d)).toISOString().slice(0,10);
-function parsePer(T,j){const a=T[j];if(!a||a.q)return null;let m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(a.low);if(m){const y=+m[1],mo=+m[2]-1,d=+m[3];return{n:1,y,mo,s:iso(y,mo,d),e:iso(y,mo,d+1),unit:'d'}}
- const mi=mIdx(a.low);if(mi>=0){const b=T[j+1];if(b&&/^(19|20)\d\d$/.test(b.low)){const y=+b.low;return{n:2,y,mo:mi,s:iso(y,mi,1),e:iso(y,mi+1,1),unit:'m'}}return{n:1,y:null,mo:mi,unit:'m'}}
+const dayP=p=>{if(p.y!=null){const d=p.last?new Date(Date.UTC(p.y,p.mo+1,0)).getUTCDate():p.d;p.s=iso(p.y,p.mo,d);p.e=iso(p.y,p.mo,d+1)}return p};
+function parsePer(T,j){const a=T[j];if(!a||a.q)return null;
+ if((a.low==='last'||a.low==='first')&&T[j+1]?.low==='day'&&T[j+2]?.low==='of'){const m=parsePer(T,j+3);return m&&m.unit==='m'?dayP({n:m.n+3,y:m.y,mo:m.mo,unit:'d',last:a.low==='last',d:1}):null}
+ let m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(a.low);if(m){const y=+m[1],mo=+m[2]-1,d=+m[3];return{n:1,y,mo,s:iso(y,mo,d),e:iso(y,mo,d+1),unit:'d'}}
+ const mi=mIdx(a.low);if(mi>=0){const b=T[j+1],c=T[j+2];
+  if(b&&/^\d{1,2}$/.test(b.low)&&+b.low>=1&&+b.low<=31){const yy=c&&/^(19|20)\d\d$/.test(c.low)?+c.low:null;return dayP({n:yy?3:2,y:yy,mo:mi,unit:'d',d:+b.low})}
+  if(b&&/^(19|20)\d\d$/.test(b.low)){const y=+b.low;return{n:2,y,mo:mi,s:iso(y,mi,1),e:iso(y,mi+1,1),unit:'m'}}return{n:1,y:null,mo:mi,unit:'m'}}
  if(/^(19|20)\d\d$/.test(a.low)){const y=+a.low;return{n:1,y,mo:0,s:iso(y,0,1),e:iso(y+1,0,1),unit:'y'}}return null}
-const fixY=(p,y)=>{p.y=y;p.s=iso(y,p.mo,1);p.e=iso(y,p.mo+1,1)};
+const fixY=(p,y)=>{p.y=y;if(p.unit==='d')dayP(p);else{p.s=iso(y,p.mo,1);p.e=iso(y,p.mo+1,1)}};
 function parseRange(T,j){const p1=parsePer(T,j);if(!p1)return null;const k=j+p1.n;if(!['and','to','until','through','-','\u2013'].includes(T[k]?.low))return null;const p2=parsePer(T,k+1);if(!p2)return null;const cy=new Date().getFullYear();
  if(p2.y==null)fixY(p2,p1.y??cy);if(p1.y==null)fixY(p1,p2.y-(p1.mo>p2.mo?1:0));return{n:k+1+p2.n-j,from:p1.s,to:p2.e,yy:p1.unit==='y'&&p2.unit==='y'}}
 function rangeAt(T,i){const w=T[i];if(w.q)return null;
  if(w.low==='between'||w.low==='from'){const r=parseRange(T,i+1);return r?{n:1+r.n,spec:{t:'x',f:r.from,to:r.to},yy:r.yy}:null}
- const pre=['in','during','of','since','before','after'].includes(w.low)?w.low:null,p=parsePer(T,pre?i+1:i);if(!p||p.unit==='y'||!(pre||p.n===2))return null;if(p.y==null)fixY(p,new Date().getFullYear());
+ const pre=['in','during','of','since','before','after'].includes(w.low)?w.low:null,p=parsePer(T,pre?i+1:i);if(!p||p.unit==='y'||!(pre||p.n>=2))return null;if(p.y==null)fixY(p,new Date().getFullYear());
  return{n:(pre?1:0)+p.n,spec:{t:'x',f:pre==='before'?null:pre==='after'?p.e:p.s,to:pre==='since'||pre==='after'?null:pre==='before'?p.s:p.e}}}
 function anc(u,k){const d=state.dialect,s=k<0?'-':'+',a=Math.abs(k),wk=u==='week'?7:1;
  if(d==='postgres')return u==='day'?(k?`CURRENT_DATE ${s} INTERVAL '${a} day'`:'CURRENT_DATE'):`date_trunc('${u}', CURRENT_DATE)`+(k?` ${s} INTERVAL '${a} ${u}'`:'');
@@ -331,9 +337,22 @@ function fSQL(f,a){const c=`${a}.${f.column}`;if(f.kind==='date')return dateSQL(
  if(f.op==='IS NULL'||f.op==='IS NOT NULL')return `${c} ${f.op}`;if(f.op==='BETWEEN'){const[p,q]=f.v.split(/\s+and\s+/i);return `${c} BETWEEN ${V(p||'')} AND ${V(q||'')}`}
  if(['START','END','LIKE'].includes(f.op))return `LOWER(${c}) LIKE ${lk(f.v,f.op)}`;
  if((f.op==='='||f.op==='<>')&&k==='text'&&!mk([{raw:f.v}]).num)return `LOWER(${c}) ${f.op} '${f.v.toLowerCase().replace(/'/g,"''")}'`;return `${c} ${f.op} ${V(f.v)}`}
-function planSQL(p){const warn=[],rels=schema().relations||[],m={[p.table]:'t'};let n=0;const need=t=>{if(t&&!m[t])m[t]='j'+(++n)};p.filters.filter(f=>f.column).forEach(f=>need(f.table));p.group.forEach(g=>need(g.table));need(p.order?.table);
+const litOf=t=>{const x=t.map(w=>w.raw).join(' ');return{text:x,num:t.length===1&&!t[0].q&&/^-?\d+(\.\d+)?$/.test(x)}};
+function parseCase(T,i,main,I,F){const segs=[];let d='if',cur=[];for(let j=i+1;j<T.length;j++){const w=T[j],l=w.q?'':w.low;if(l==='then'||l==='else'||l==='otherwise'){segs.push({d,t:cur});d=l==='then'?'then':'else';cur=[]}else cur.push(w)}segs.push({d,t:cur});
+ const dc=F.find(f=>f.kind==='date'&&f.column),dcol=dc?{table:dc.table,column:dc.column}:(()=>{const c=main.cols.find(x=>x.kind==='date');return c?{table:main.name,column:c.name}:null})();
+ const condOf=t=>{const mi=t.findIndex(x=>!x.q&&mIdx(x.low)>=0);if(mi>=0&&t.length<=3&&dcol)return{k:'m',mo:mIdx(t[mi].low)};
+  for(let k=0;k<t.length;k++){const m=mop(t,k);if(m){const vv=valAt(t,k+m.len);if(vv.toks.length){const v=mk(vv.toks),tr=term(t,k,main,I,v);if(tr.r)return{k:'f',f:{kind:'cmp',op:m.op,v:v.text,...fromR(tr.r,'',main.name)}}}}}return{k:'?',text:t.map(x=>x.raw).join(' ')}};
+ let exp='cond',c=null,els=null;const whens=[];
+ for(const sg of segs){let t=sg.t;if(sg.d==='else'){if(t[0]?.low==='if'){t=t.slice(1);exp='cond'}else{els=t;continue}}if(!t.length)continue;if(exp==='cond'){c=t;exp='res'}else{whens.push({...condOf(c),r:litOf(t)});exp='cond'}}
+ return whens.length?{alias:'case_result',col:dcol,whens,else:els&&els.length?litOf(els):null}:null}
+const monthSQL=c=>({postgres:`EXTRACT(MONTH FROM ${c})`,oracle:`EXTRACT(MONTH FROM ${c})`,sqlite:`CAST(strftime('%m', ${c}) AS INTEGER)`}[state.dialect]||`MONTH(${c})`);
+function planCase(c,m,warn){const col=c.col?`${m[c.col.table]}.${c.col.column}`:null,lit=r=>r.num?r.text:`'${r.text.replace(/'/g,"''")}'`,parts=[];
+ for(const w of c.whens){if(w.k==='m'&&col)parts.push(`  WHEN ${monthSQL(col)} = ${w.mo+1} THEN ${lit(w.r)}`);else if(w.k==='f'&&w.f.column)parts.push(`  WHEN ${fSQL(w.f,m[w.f.table])} THEN ${lit(w.r)}`);else warn.push(`Couldn't read the CASE condition "${w.text||'?'}", so that rule was skipped.`)}
+ if(!parts.length)return null;return 'CASE\n'+parts.join('\n')+(c.else?`\n  ELSE ${lit(c.else)}`:'')+`\nEND AS ${c.alias}`}
+function caseHTML(p){const c=p.case;if(!c)return '';return `<div class="list-item" style="display:block;margin-top:8px"><div class="why"><b>CASE</b> — label each row in a new column <b>${esc(c.alias)}</b>${c.col?` using <b>${esc(c.col.column)}</b>`:''}</div>${c.whens.map((w,i)=>`<div class="condition" style="grid-template-columns:auto 1.4fr auto 1fr;margin-top:6px"><span class="small muted">IF</span><span class="small">${w.k==='m'?'month is <b>'+MFULL[w.mo]+'</b>':w.k==='f'?explainF(w.f):'<span class="warn">unreadable: '+esc(w.text)+'</span>'}</span><span class="small muted">THEN</span><input data-ci="${i}" data-f="cr" value="${esc(w.r.text)}"></div>`).join('')}${c.else?`<div class="condition" style="grid-template-columns:auto 1fr;margin-top:6px"><span class="small muted">ELSE</span><input data-f="ce" value="${esc(c.else.text)}"></div>`:''}<button class="danger" data-act="rmx" data-x="case" style="margin-top:8px">remove CASE</button></div>`}
+function planSQL(p){const warn=[],rels=schema().relations||[],m={[p.table]:'t'};let n=0;const need=t=>{if(t&&!m[t])m[t]='j'+(++n)};p.filters.filter(f=>f.column).forEach(f=>need(f.table));p.group.forEach(g=>need(g.table));need(p.order?.table);if(p.case){need(p.case.col?.table);p.case.whens.forEach(w=>w.f&&need(w.f.table))}
  const Q=r=>`${m[r.table]}.${r.column}`,sel=p.group.map(Q);if(p.agg)sel.push(p.agg.f==='COUNT'||!p.agg.ref?'COUNT(*) AS record_count':`${p.agg.f}(${Q(p.agg.ref)}) AS ${p.agg.f.toLowerCase()}_${p.agg.ref.column}`);
- let sql=`SELECT ${sel.length?sel.join(', '):Object.keys(m).length>1?'t.*':'*'}\nFROM ${quote(p.table)} t`;
+ const cx=p.case?planCase(p.case,m,warn):null,list=sel.length?sel:[Object.keys(m).length>1||cx?'t.*':'*'];if(cx)list.push(cx.replace(/\n/g,'\n       '));let sql=`SELECT ${list.join(',\n       ')}\nFROM ${quote(p.table)} t`;
  for(const t in m){if(t===p.table)continue;const r=rels.find(r=>(r[0]===p.table&&r[2]===t)||(r[2]===p.table&&r[0]===t));if(!r){warn.push(`No relationship found between ${p.table} and ${t}, so that JOIN was skipped.`);continue}const mine=r[0]===p.table;sql+=`\nJOIN ${quote(t)} ${m[t]} ON t.${mine?r[1]:r[3]} = ${m[t]}.${mine?r[3]:r[1]}`}
  const w=[];p.filters.forEach((f,i)=>f.column?w.push(fSQL(f,m[f.table])):warn.push(`Condition ${i+1} has no column and was skipped.`));
  if(w.length)sql+='\nWHERE '+w.join('\n  AND ');if(p.agg&&p.group.length)sql+='\nGROUP BY '+p.group.map(Q).join(', ');if(p.order)sql+=`\nORDER BY ${Q(p.order)} ${p.order.dir}`;
@@ -348,16 +367,16 @@ function planHTML(){const p=state.plan;if(!p)return '<div class="card"><div clas
  const ex=[];if(p.agg)ex.push(['agg',`Calculate <b>${p.agg.f}</b>${p.agg.ref?' of '+esc(p.agg.ref.column):' of rows'}`]);p.group.length&&ex.push(['group',`Group by <b>${p.group.map(g=>esc(g.column)).join(', ')}</b>`]);p.order&&ex.push(['order',`Sort by <b>${esc(p.order.column)}</b> ${p.order.dir}`]);p.limit&&ex.push(['limit',`Return only the first <b>${esc(p.limit)}</b> rows`]);
  return `<div class="card"><h3>What I understood — check it before generating SQL</h3><div class="chips">${chips}</div><div class="field" style="margin-top:12px"><label>Main table (change it if I guessed wrong)</label><select data-f="table">${options(I.map(t=>t.name),p.table)}</select></div>
  ${p.filters.map(row).join('')||'<div class="empty" style="margin-bottom:8px">No conditions found — every row will be returned.</div>'}<button data-act="addf">+ Add condition</button>
- ${ex.map(([k,t])=>`<div class="list-item" style="margin-top:8px"><span class="why" style="margin:0">${t}</span><button class="danger" data-act="rmx" data-x="${k}">remove</button></div>`).join('')}${p.notes.map(n=>`<div class="notice" style="margin-top:10px">${esc(n)}</div>`).join('')}
+ ${ex.map(([k,t])=>`<div class="list-item" style="margin-top:8px"><span class="why" style="margin:0">${t}</span><button class="danger" data-act="rmx" data-x="${k}">remove</button></div>`).join('')}${caseHTML(p)}${p.notes.map(n=>`<div class="notice" style="margin-top:10px">${esc(n)}</div>`).join('')}
  <div class="toolbar" style="margin-top:14px"><button class="primary" data-act="gen">Looks right — generate SQL</button></div><div id="planWarn" class="warn"></div></div>`}
 function refreshPlan(){const b=$('#planBox');if(b)b.innerHTML=planHTML()}
 function nlTab(){const I=idx();if(state.plan&&state.plan.sid!==schema()?.id)state.plan=null;const has=I.some(t=>/employee/i.test(t.name)),exs=has?['find employees names starts with I','show employees earning above 50000','find employees hired last month','show employees whose department is HR','find employees with no manager']:I.slice(0,3).map(t=>`show ${t.name}`);
  return `<div class="card"><h3>Natural language SQL</h3><div class="notice">The interpreter reads the <b>active schema</b> (${I.length} table${I.length===1?'':'s'}) — table and column names, types and relationships — and tolerates abbreviations, typos and alternative wording. Type <span class="kbd">'</span> for table/column suggestions or <span class="kbd">:</span> for schema-aware suggestions. Nothing leaves your browser.</div><div class="field"><label>Describe what you need</label><textarea id="instruction" style="min-height:80px" placeholder="e.g. ${esc(exs[0]||'show rows')}">${esc(state.nlText||'')}</textarea></div><div class="chips">${exs.map(x=>`<span class="chip ex nl-ex">${esc(x)}</span>`).join('')}</div><div class="toolbar" style="margin-top:12px"><button class="primary" id="nlGo">Interpret</button></div></div><div id="planBox">${state.plan?planHTML():''}</div><div class="card"><h3>Generated SQL</h3><pre class="code" id="sqlPreview">${esc(state.sql||'-- Interpret an instruction, review it, then generate SQL.')}</pre></div>`}
 function nlBind(){const ta=$('#instruction'),r=$('#planBox');if(!ta||!r)return;attachTA(ta);
  $('#nlGo').onclick=()=>{state.nlText=ta.value;state.plan=ta.value.trim()?interpret(ta.value):null;refreshPlan()};$$('.nl-ex').forEach(c=>c.onclick=()=>{ta.value=c.textContent;ta.focus()});
- r.oninput=e=>{const t=e.target,f=state.plan?.filters[t.dataset.i];if(f&&t.dataset.f==='v')f.v=t.value};
+ r.oninput=e=>{const t=e.target,f=state.plan?.filters[t.dataset.i];if(f&&t.dataset.f==='v')f.v=t.value;const cc=state.plan?.case;if(cc&&t.dataset.f==='cr'){const q=cc.whens[t.dataset.ci].r;q.text=t.value;q.num=/^-?\d+(\.\d+)?$/.test(t.value)}else if(cc&&t.dataset.f==='ce'){cc.else.text=t.value;cc.else.num=/^-?\d+(\.\d+)?$/.test(t.value)}};
  r.onchange=e=>{const t=e.target,p=state.plan,f=p.filters[t.dataset.i];if(t.dataset.f==='table'){p.table=t.value;const ok=colOptsList(p);p.filters.forEach(x=>{if(x.column&&!ok.includes(x.table+'.'+x.column)){x.column='';x.table='';x.note='That column is not in the new table — choose another.'}})}else if(t.dataset.f==='col'){const[tb,...c]=t.value.split('.');f.table=t.value?tb:'';f.column=t.value?c.join('.'):'';f.note=''}else if(t.dataset.f==='op')f.op=t.value;else return;refreshPlan()};
- r.onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;const p=state.plan,a=b.dataset.act;if(a==='rmf')p.filters.splice(+b.dataset.i,1);else if(a==='addf')p.filters.push({kind:'cmp',table:'',column:'',op:'=',v:'',note:'Choose a column for this condition.'});else if(a==='rmx'){const x=b.dataset.x;if(x==='group')p.group=[];else if(x==='order')p.order=null;else if(x==='limit')p.limit='';else p.agg=null}
+ r.onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;const p=state.plan,a=b.dataset.act;if(a==='rmf')p.filters.splice(+b.dataset.i,1);else if(a==='addf')p.filters.push({kind:'cmp',table:'',column:'',op:'=',v:'',note:'Choose a column for this condition.'});else if(a==='rmx'){const x=b.dataset.x;if(x==='group')p.group=[];else if(x==='order')p.order=null;else if(x==='limit')p.limit='';else if(x==='case')p.case=null;else p.agg=null}
   else if(a==='gen'){const o=planSQL(p);state.sql=o.sql;remember();$('#sqlPreview').textContent=o.sql;$('#planWarn').textContent=o.warn.join(' ');return}refreshPlan()}}
 /* ---- type-ahead ---- */
 const TA={el:null,items:[],sel:0,from:0,to:0,box:null};
