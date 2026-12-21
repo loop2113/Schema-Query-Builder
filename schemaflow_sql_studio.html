@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta charset="UTF-8">
+<meta SchemaFlow — Universal SQL Studio</title>
+<style>
+:root{--bg:#0b1020;--panel:#111a2e;--panel2:#172238;--line:#263550;--text:#e8eef9;--muted:#91a0b9;--accent:#70a5ff;--green:#4bd3a3;--red:#ff7185;--amber:#f6c76b;--radius:12px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#1b2942;color:var(--text);padding:8px 12px;border-radius:8px}button:hover{border-color:var(--accent);background:#233655}.primary{background:#3677e8;border-color:#3677e8;color:white}.danger{color:#ff9aaa}.muted{color:var(--muted)}.small{font-size:12px}.app{min-height:100vh;display:grid;grid-template-rows:62px 1fr}.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid var(--line);background:#0e1628;gap:15px}.brand{font-weight:800;font-size:17px;letter-spacing:.3px}.brand span{color:var(--accent)}.top-actions{display:flex;align-items:center;gap:8px}.status{color:var(--green);font-size:12px}.shell{display:grid;grid-template-columns:230px minmax(420px,1fr) 290px;min-height:calc(100vh - 62px)}.sidebar,.inspector{background:#0e1729;padding:16px;border-right:1px solid var(--line);overflow:auto}.inspector{border-right:0;border-left:1px solid var(--line)}.section-label{font-size:10px;text-transform:uppercase;letter-spacing:1.3px;color:#70819d;font-weight:800;margin:15px 0 8px}.nav{display:flex;flex-direction:column;gap:4px}.nav button{text-align:left;background:transparent;border-color:transparent;color:#aebbd0}.nav button.active{background:#1b3154;border-color:#2d5489;color:white}.main{padding:18px;min-width:0;overflow:auto}.page-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px;gap:12px}.page-head h1{font-size:20px;margin:0 0 3px}.page-head p{margin:0;color:var(--muted);font-size:12px}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.workspace-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;min-width:0}.card h3{font-size:13px;margin:0 0 12px}.tabs{display:flex;gap:5px;border-bottom:1px solid var(--line);margin-bottom:14px;overflow:auto}.tabs button{white-space:nowrap;border:0;border-radius:7px 7px 0 0;background:transparent;color:var(--muted)}.tabs button.active{color:white;background:#1d3150;border-bottom:2px solid var(--accent)}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px;min-width:0}.field label{font-size:11px;color:var(--muted)}input,select,textarea{width:100%;background:#0b1425;border:1px solid #2b3c59;color:var(--text);border-radius:7px;padding:9px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--accent)}textarea{resize:vertical;min-height:100px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;line-height:1.55}.row{display:flex;gap:9px;align-items:end}.row>*{flex:1}.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}.triple{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{font-size:11px;color:#b8c9e4;background:#1a2b46;border:1px solid #2d4264;padding:4px 8px;border-radius:20px}.list{display:flex;flex-direction:column;gap:6px}.list-item{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px;background:#101c30;border:1px solid #23334e;border-radius:8px}.tree{font-size:12px;color:#c1cde0}.tree details{margin:7px 0 7px 9px}.tree summary{cursor:pointer;color:#dce6f5}.tree .leaf{margin:6px 0 6px 18px;color:#91a6c4}.code{background:#080f1d;border:1px solid #253550;border-radius:9px;padding:12px;overflow:auto;white-space:pre;min-height:180px;font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:#cfe0ff}.metric{font-size:20px;font-weight:750}.metric-label{font-size:11px;color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.notice{padding:10px;border:1px solid #66532c;background:#2b2416;color:#f6d995;border-radius:8px;font-size:12px;margin-bottom:12px}.success{color:var(--green)}.error{color:var(--red)}.table-wrap{overflow:auto;max-height:330px;border:1px solid var(--line);border-radius:8px}table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);white-space:nowrap}th{background:#17243a;color:#aebdd4;position:sticky;top:0}.empty{color:var(--muted);padding:18px;text-align:center;border:1px dashed #30415f;border-radius:8px}.bottom{margin-top:14px}.hidden{display:none!important}.condition{display:grid;grid-template-columns:1.15fr 1.25fr 1.5fr auto;gap:7px;margin-bottom:7px}.case-row{grid-template-columns:1.3fr 1fr 1.35fr auto}.field-hint{font-size:10px;color:#8294b0;margin-top:2px}.operator-help{padding:9px 11px;border:1px solid #2b4264;background:#101d32;border-radius:8px;color:#b9c9e1;font-size:11px;margin:8px 0 12px}.operator-help b{color:#e8eef9}.pill{border-radius:30px;padding:3px 8px;font-size:10px;background:#203653;color:#b8d4ff}.footer-note{font-size:11px;color:#8191aa;margin-top:12px}.schema-actions{display:flex;gap:5px}.schema-actions button{padding:4px 7px;font-size:11px}.right-block{padding:10px 0;border-bottom:1px solid var(--line)}.right-block:last-child{border:0}.right-block h4{margin:0 0 7px;font-size:11px;color:#aebdd4;text-transform:uppercase;letter-spacing:.8px}.kbd{border:1px solid #41516b;border-radius:4px;padding:1px 5px;font-size:10px;color:#aebdd4}
+@media(max-width:1050px){.shell{grid-template-columns:190px minmax(0,1fr)}.inspector{display:none}}@media(max-width:700px){.shell{display:block}.sidebar{display:none}.main{padding:12px}.topbar{padding:0 12px}.top-actions .hide-mobile{display:none}.split,.triple{grid-template-columns:1fr}.condition{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:repeat(3,1fr)}}
+.case-box{border-left:2px solid #2d5489;padding-left:10px;margin:6px 0}.case-then{display:flex;gap:8px;align-items:flex-start;margin:4px 0 8px 14px}.case-leaf{flex:1;display:flex;gap:6px}.case-leaf button{white-space:nowrap}
+.ta{position:fixed;z-index:80;background:#0b1425;border:1px solid var(--accent);border-radius:8px;max-height:230px;overflow:auto;min-width:280px;box-shadow:0 8px 24px #000a}.ta div{padding:6px 10px;display:flex;justify-content:space-between;gap:16px;cursor:pointer;font-size:12px}.ta div.on,.ta div:hover{background:#1d3150}.ta i{font-style:normal;color:var(--muted);font-size:10px}.tk{color:var(--amber)}.cc{color:var(--green)}
+.chip input{width:auto;margin-right:4px}.chip.ex{cursor:pointer}.chip.ex:hover{border-color:var(--accent)}.why{font-size:12px;color:#c7d6ee;margin-bottom:4px}.warn{color:var(--amber);font-size:11px;margin-top:3px}
+
+:root{color-scheme:dark;--bg:#23282b;--panel:#2b3135;--panel2:#343A3D;--line:#464f54;--text:#eef3f6;--muted:#A9B8C3;--accent:#119ED4;--accent2:#8ED1FC;--green:#4bd3a3;--red:#ff7185;--amber:#d9a066;--inp:#1d2225;--side:#272d30;--code:#1b1f21;--hov:#3d454a;--sel:#0f4a63}
+[data-theme=light]{color-scheme:light;--bg:#f4f8fb;--panel:#fff;--panel2:#eef4f8;--line:#d5e0e8;--text:#343A3D;--muted:#5d6b74;--accent:#119ED4;--accent2:#0b7fae;--green:#0b8a63;--red:#d6334e;--amber:#A3663D;--inp:#fff;--side:#fff;--code:#f1f6fa;--hov:#e4f1f9;--sel:#d6edf8}
+body{background:var(--bg);color:var(--text)}.topbar,.sidebar,.inspector{background:var(--side)}button{background:var(--panel2);color:var(--text)}button:hover{border-color:var(--accent);background:var(--hov)}.primary{background:var(--accent);border-color:var(--accent);color:#fff}.primary:hover{background:var(--accent2);color:#10252e}
+.nav button{color:var(--muted)}.nav button.active,.tabs button.active{background:var(--sel);border-color:var(--accent);color:var(--text)}.tabs button{color:var(--muted)}
+input,select,textarea{background:var(--inp);border-color:var(--line);color:var(--text)}.code{background:var(--code);border-color:var(--line);color:var(--text)}
+.list-item,.chip,.operator-help{background:var(--panel2);border-color:var(--line);color:var(--text)}.operator-help b,.tree,.tree summary,.why{color:var(--text)}.tree .leaf{color:var(--muted)}
+.notice{background:color-mix(in srgb,var(--amber) 14%,var(--panel));border-color:var(--amber);color:var(--text)}th{background:var(--panel2);color:var(--muted)}.pill{background:var(--sel);color:var(--accent2)}[data-theme=light] .pill{color:#0b6f99}
+.danger{color:var(--red)}.ta{background:var(--panel)}.ta div.on,.ta div:hover{background:var(--hov)}.section-label,.page-head p{color:var(--muted)}.empty{border-color:var(--line)}.case-box{border-color:var(--accent)}.kbd{color:var(--muted);border-color:var(--line)}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar"><div class="brand">◈ <span>Data</span>Pilot <small class="muted">SQL STUDIO</small></div><div class="top-actions"><span class="status">● Local workspace</span><button id="themeBtn" title="Switch light / dark mode">☀ Light</button><button class="hide-mobile" id="newQueryBtn">New query</button><button id="exportProjectBtn" class="primary">Export project</button></div></header>
+<div class="shell">
+<aside class="sidebar">
+<div class="section-label">Workspace</div><nav class="nav" id="nav">
+<button data-page="guided">🧭 Guided Explorer</button><button class="active" data-page="workspace">⌘ SQL Workspace</button><button data-page="advanced">⚙ Query Builder</button><button data-page="about">ℹ About</button><button data-page="handbook">📖 SQL Handbook</button><button data-page="explorer">▤ Database Explorer</button><button data-page="schema">◇ Schema Manager</button><button data-page="imports">⇧ Import Manager</button><button data-page="exports">⇩ Export Manager</button><button data-page="workflow">⑂ Workflow Designer</button><button data-page="history">◷ Query History</button><button data-page="validator">✓ SQL Validator</button><button data-page="ast">⌘ AST Explorer</button><button data-page="connections">⛁ Connections</button>
+</nav>
+<div class="section-label">Active schema</div><select id="activeSchema"></select><div class="footer-note">Schemas are stored in this browser session. Add your own structure or import a schema JSON / SQL file.</div>
+</aside>
+<main class="main">
+<div class="page-head"><div><h1 id="pageTitle">SQL Workspace</h1><p id="pageDesc">Build, inspect, and refine SQL from one shared query model.</p></div><div class="toolbar"><select id="dialect" style="width:150px"><option value="postgres">PostgreSQL</option><option value="mysql">MySQL</option><option value="sqlserver">SQL Server</option><option value="sqlite">SQLite</option><option value="oracle">Oracle</option><option value="db2">IBM Db2</option></select><button id="formatBtn">Format SQL</button></div></div>
+<div id="pageContent"></div>
+</main>
+<aside class="inspector">
+<div class="section-label">SQL Inspector</div>
+<div class="right-block"><h4>Query status</h4><div id="queryStatus" class="success">Ready to build</div><p class="small muted" id="queryMeta">No query generated yet.</p></div>
+<div class="right-block"><h4>Schema references</h4><div id="schemaRefs" class="small muted">No references detected.</div></div>
+<div class="right-block"><h4>Parameters</h4><div id="params" class="small muted">No parameters.</div></div>
+<div class="right-block"><h4>AST summary</h4><div id="astSummary" class="small muted">Select or generate a query.</div></div>
+<div class="right-block"><h4>Safety</h4><div class="small muted">Browser-only mode. SQL is generated and inspected locally; no database connection or execution is available until a secure backend adapter is configured.</div></div>
+</aside>
+</div>
+</div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const state={page:'workspace',tab:'natural',dialect:'postgres',schemas:[],activeSchema:null,query:{type:'select',table:'',alias:'t',columns:['*'],conditions:[],joins:[],groupBy:[],orderBy:[],limit:'',caseExpr:[]},sql:'',history:[],workflow:[],imported:[],results:[],connections:[]};
+const demoSchema={id:crypto.randomUUID(),name:'queryforge_sample',database:'local sample database',dialect:'postgres',tables:[
+{name:'departments',columns:[['department_id','INTEGER','PK'],['department_name','VARCHAR(100)',''],['office_location','VARCHAR(100)','']],rowCount:10},
+{name:'employees',columns:[['employee_id','INTEGER','PK'],['first_name','VARCHAR(50)',''],['last_name','VARCHAR(50)',''],['email','VARCHAR(150)',''],['department_id','INTEGER','FK'],['job_title','VARCHAR(100)',''],['salary','NUMERIC(12,2)',''],['hire_date','DATE',''],['employment_status','VARCHAR(20)','']],rowCount:200},
+{name:'customers',columns:[['customer_id','INTEGER','PK'],['first_name','VARCHAR(50)',''],['last_name','VARCHAR(50)',''],['email','VARCHAR(150)',''],['city','VARCHAR(100)',''],['signup_date','DATE',''],['customer_status','VARCHAR(20)','']],rowCount:250},
+{name:'orders',columns:[['order_id','INTEGER','PK'],['customer_id','INTEGER','FK'],['order_date','DATE',''],['order_status','VARCHAR(20)',''],['total_amount','NUMERIC(12,2)',''],['payment_method','VARCHAR(30)','']],rowCount:300},
+{name:'order_items',columns:[['order_item_id','INTEGER','PK'],['order_id','INTEGER','FK'],['product_name','VARCHAR(100)',''],['quantity','INTEGER',''],['unit_price','NUMERIC(10,2)',''],['line_total','NUMERIC(12,2)','']],rowCount:240}
+],relations:[['employees','department_id','departments','department_id'],['orders','customer_id','customers','customer_id'],['order_items','order_id','orders','order_id']]};
+state.schemas=[demoSchema];state.activeSchema=demoSchema.id;state.query.table='employees';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function schema(){return state.schemas.find(s=>s.id===state.activeSchema)||state.schemas[0]}
+function tableNames(){return schema()?.tables.map(t=>t.name)||[]}
+function cols(table=state.query.table){return schema()?.tables.find(t=>t.name===table)?.columns.map(c=>c[0])||[]}
+function options(items,selected){return items.map(x=>`<option ${x===selected?'selected':''} value="${esc(x)}">${esc(x)}</option>`).join('')}
+function refreshSchemaSelect(){let s=$('#activeSchema');if(s)s.innerHTML=state.schemas.map(x=>`<option value="${x.id}" ${x.id===state.activeSchema?'selected':''}>${esc(x.name)}</option>`).join('')}
+function setPage(p){state.page=p;$$('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));renderPage()}
+function renderPage(){
+ const names={guided:['Guided Explorer','Pick a table, understand your data, then ask a question in plain English.'],about:['About DataPilot','The people and ideas behind this SQL studio.'],handbook:['SQL Handbook','Reference of SQL functions: syntax, purpose and which databases support them.'],advanced:['Query Builder','Combine multiple JOINs, nested CASE expressions and configurable conditions, driven by your schema.'],workspace:['SQL Workspace','Build, inspect, and refine SQL from one shared query model.'],explorer:['Database Explorer','Browse the currently registered database metadata.'],schema:['Schema Manager','Create and edit schemas, tables, columns, and relationships.'],imports:['Import Manager','Load SQL, CSV, JSON, XML, and schema project files.'],exports:['Export Manager','Download query projects, SQL, and supported data formats.'],workflow:['Workflow Designer','Create dependent query steps and inspect their execution order.'],history:['Query History','Review generated SQL and restore a previous query.'],validator:['SQL Validator','Run local structural checks before using a query.'],ast:['AST Explorer','Inspect the shared query representation.'],connections:['Database Connections','Configure connection profiles for a future secure backend.']};
+ $('#pageTitle').textContent=names[state.page][0];$('#pageDesc').textContent=names[state.page][1];
+ const renderers={guided:guidedPage,about:aboutPage,handbook:handbookPage,advanced:advancedPage,workspace:workspacePage,explorer:explorerPage,schema:schemaPage,imports:importsPage,exports:exportsPage,workflow:workflowPage,history:historyPage,validator:validatorPage,ast:astPage,connections:connectionsPage};
+ $('#pageContent').innerHTML=renderers[state.page]();bindPage();updateInspector();
+}
+function tabContent(){
+ if(state.tab==='natural')return nlTab();
+ if(state.tab==='visual')return `<div class="card"><h3>SELECT configuration</h3><div class="split"><div class="field"><label>Source table</label><select id="sourceTable">${options(tableNames(),state.query.table)}</select></div><div class="field"><label>Table alias</label><input id="tableAlias" value="${esc(state.query.alias)}"></div></div><div class="field"><label>Selected columns (comma-separated, use * for all)</label><input id="selectColumns" value="${esc(state.query.columns.join(', '))}"></div><h3>WHERE conditions</h3><div class="operator-help"><b>Choose what the filter means:</b> Equal / not equal · greater / less · between a range · in a list · text contains / starts / ends with · NULL / not NULL · true / false. Examples: <code>&gt; 50000</code>, <code>IN ('HR','Finance')</code>, <code>BETWEEN 10 AND 20</code>, <code>IS NULL</code>.</div><div id="conditions">${conditionRows()}</div><button id="addCondition">+ Add condition</button><div class="split" style="margin-top:14px"><div class="field"><label>GROUP BY columns</label><input id="groupBy" value="${esc(state.query.groupBy.join(', '))}" placeholder="department_id"></div><div class="field"><label>ORDER BY (column [ASC|DESC])</label><input id="orderBy" value="${esc(state.query.orderBy.map(o=>o.column+' '+o.direction).join(', '))}" placeholder="salary DESC"></div></div><div class="split"><div class="field"><label>LIMIT</label><input id="limit" type="number" min="1" value="${esc(state.query.limit)}"></div><div class="field"><label>Query type</label><select id="queryType"><option value="select">SELECT</option><option value="distinct">SELECT DISTINCT</option></select></div></div><button class="primary" id="buildVisual">Build SQL</button></div><div class="card"><h3>SQL Preview</h3><pre class="code" id="sqlPreview">${esc(state.sql||'-- Configure the query and select Build SQL.')}</pre></div>`;
+ if(state.tab==='editor')return `<div class="card"><h3>Advanced SQL editor</h3><div class="notice">This editor preserves your SQL text. Parsing is intentionally conservative; unsupported constructs are not rewritten.</div><textarea id="sqlEditor" style="min-height:340px">${esc(state.sql||'SELECT *\nFROM '+(state.query.table||'your_table')+';')}</textarea><div class="toolbar"><button class="primary" id="saveSql">Apply SQL</button><button id="validateSql">Validate</button><button id="copySql">Copy SQL</button></div></div>`;
+ return `<div class="card"><h3>Stored procedure draft</h3><div class="notice">Procedural SQL varies significantly by database. This creates a dialect-labelled draft only; validate it against the target database before execution.</div><div class="field"><label>Procedure name</label><input id="procName" value="process_records"></div><div class="field"><label>Parameters</label><input id="procParams" placeholder="IN p_department_id INTEGER"></div><div class="field"><label>SQL statements / logic</label><textarea id="procBody" style="min-height:170px">BEGIN\n    -- Add statements here\n    SELECT 1;\nEND</textarea></div><button class="primary" id="buildProcedure">Generate procedure</button><pre class="code" id="sqlPreview">${esc(state.sql||'-- Procedure draft')}</pre></div>`;
+}
+const SQL_OPERATORS=[
+ {group:'Basic comparisons',items:[['=','Equal to (=)'],['<>','Not equal to (<>)'],['!=','Not equal to (!=)'],['>','Greater than (>)'],['<','Less than (<)'],['>=','Greater than or equal (>=)'],['<=','Less than or equal (<=)']]},
+ {group:'Ranges and lists',items:[['BETWEEN','Between two values'],['NOT BETWEEN','Outside a range'],['IN','Matches any value in a list'],['NOT IN','Does not match values in a list']]},
+ {group:'Text matching',items:[['LIKE','Pattern match (LIKE)'],['NOT LIKE','Does not match pattern'],['ILIKE','Case-insensitive pattern (PostgreSQL)'],['NOT ILIKE','Case-insensitive non-match (PostgreSQL)'],['STARTS WITH','Starts with text (helper)'],['ENDS WITH','Ends with text (helper)'],['CONTAINS','Contains text (helper)'],['SIMILAR TO','SQL regular-expression pattern'],['REGEXP','Regular expression (MySQL)'],['NOT REGEXP','Does not match regex (MySQL)'],['~','Regex match (PostgreSQL)'],['!~','Regex non-match (PostgreSQL)']]},
+ {group:'NULL and boolean',items:[['IS NULL','Is missing / NULL'],['IS NOT NULL','Has a value'],['IS TRUE','Is TRUE'],['IS NOT TRUE','Is not TRUE'],['IS FALSE','Is FALSE'],['IS NOT FALSE','Is not FALSE'],['IS UNKNOWN','Is UNKNOWN'],['IS NOT UNKNOWN','Is not UNKNOWN'],['IS DISTINCT FROM','Is different, NULL-safe'],['IS NOT DISTINCT FROM','Is equal, NULL-safe']]},
+ {group:'Database-specific / advanced',items:[['&&','Overlaps (PostgreSQL ranges/arrays)'],['@>','Contains (PostgreSQL JSON/arrays)'],['<@','Contained by (PostgreSQL)'],['?','Has JSON key (PostgreSQL)'],['?|','Has any JSON key (PostgreSQL)'],['?&','Has all JSON keys (PostgreSQL)']]}
+];
+function operatorSelect(cls,selected){return `<select class="${cls}" title="Choose the comparison or condition">${SQL_OPERATORS.map(g=>`<optgroup label="${g.group}">${g.items.map(([v,l])=>`<option value="${esc(v)}" ${v===selected?'selected':''}>${esc(l)}</option>`).join('')}</optgroup>`).join('')}</select>`}
+function conditionRows(){return state.query.conditions.map((c,i)=>`<div class="condition" data-i="${i}"><select class="cond-col">${options(cols(),c.column)}</select>${operatorSelect('cond-op',c.op)}<input class="cond-val" value="${esc(c.value)}" placeholder="Value / list / low AND high" title="For IN use: ('A','B') or A, B. For BETWEEN use: 10 AND 20."><button class="danger remove-cond">×</button></div>`).join('')}
+function splitList(s){const out=[];let cur='',q=false;for(let i=0;i<s.length;i++){const ch=s[i];if(ch==="'"){if(q&&s[i+1]==="'"){cur+="''";i++;continue}q=!q;cur+=ch}else if(ch===','&&!q){out.push(cur.trim());cur=''}else cur+=ch}if(cur.trim())out.push(cur.trim());return out.filter(Boolean)}
+function caseCondition(col,op,value){const v=(value||'').trim();if(['IS NULL','IS NOT NULL','IS TRUE','IS NOT TRUE','IS FALSE','IS NOT FALSE','IS UNKNOWN','IS NOT UNKNOWN'].includes(op))return `${col} ${op}`;if(op==='IN'||op==='NOT IN'){const items=splitList(v.replace(/^\(|\)$/g,''));if(!items.length)throw new Error(`${op} needs at least one value, separated by commas.`);return `${col} ${op} (${items.map(sqlLiteral).join(', ')})`}if(op==='BETWEEN'||op==='NOT BETWEEN'){const pr=v.split(/\s+AND\s+/i);if(pr.length!==2||!pr[0].trim()||!pr[1].trim())throw new Error(`${op} needs two values, for example: 100 AND 500`);return `${col} ${op} ${sqlLiteral(pr[0].trim())} AND ${sqlLiteral(pr[1].trim())}`}if(['STARTS WITH','ENDS WITH','CONTAINS'].includes(op)){const escaped=v.replace(/'/g,"''");const pattern=op==='STARTS WITH'?`${escaped}%`:op==='ENDS WITH'?`%${escaped}`:`%${escaped}%`;return `${col} LIKE '${pattern}'`}if(op==='IS DISTINCT FROM'||op==='IS NOT DISTINCT FROM')return `${col} ${op} ${sqlLiteral(v)}`;if(!v)throw new Error(`Enter a comparison value for ${op}.`);return `${col} ${op} ${sqlLiteral(v)}`}
+function sqlLiteral(v){if(/^(NULL|TRUE|FALSE|CURRENT_DATE|CURRENT_TIMESTAMP)$/i.test(v)||/^-?\d+(?:\.\d+)?$/.test(v)||/^'.*'$/.test(v)||/^\d{4}-\d{2}-\d{2}$/.test(v))return v;return "'"+v.replace(/'/g,"''")+"'"}
+
+function explorerPage(){return `<div class="card"><h3>Database objects <span class="pill">${schema()?.tables.length||0} tables</span></h3><div class="tree">${schema()?.tables.map(t=>`<details open><summary>▦ ${esc(t.name)} <span class="pill">${(state.results[t.name]||[]).length||t.rowCount||0} rows</span> <button class="small" data-preview-table="${esc(t.name)}" type="button">Preview data</button></summary>${t.columns.map(c=>`<div class="leaf">◦ ${esc(c[0])} <span class="muted">${esc(c[1])}</span> ${c[2]?`<span class="pill">${c[2]}</span>`:''}</div>`).join('')}</details>`).join('')||'<div class="empty">No tables registered.</div>'}</div><div id="tablePreview" class="bottom"></div></div><div class="card"><h3>Relationships</h3>${(schema()?.relations||[]).map(r=>`<div class="list-item"><span>${esc(r[0])}.${esc(r[1])}</span><span class="muted">→</span><span>${esc(r[2])}.${esc(r[3])}</span></div>`).join('')||'<p class="muted small">Foreign-key relationships are detected when importing SQL.</p>'}</div>`}
+function schemaPage(){return `<div class="split"><div class="card"><h3>Create schema</h3><div class="field"><label>Schema name</label><input id="newSchemaName" placeholder="analytics"></div><div class="field"><label>Database label</label><input id="newDatabase" value="local"></div><button class="primary" id="createSchema">Create schema</button><h3 style="margin-top:20px">Registered schemas</h3><div class="list">${state.schemas.map(s=>`<div class="list-item"><div><b>${esc(s.name)}</b><div class="small muted">${s.tables.length} tables · ${esc(s.database)}</div></div><div class="schema-actions"><button data-use-schema="${s.id}">Use</button><button class="danger" data-delete-schema="${s.id}">Delete</button></div></div>`).join('')}</div></div><div class="card"><h3>Add table to active schema</h3><div class="field"><label>Table name</label><input id="newTableName" placeholder="transactions"></div><div class="field"><label>Columns (one per line: name TYPE [PK])</label><textarea id="newTableColumns" placeholder="transaction_id INTEGER PK\ncreated_at TIMESTAMP\namount DECIMAL(12,2)"></textarea></div><button class="primary" id="addTable">Add table</button><h3 style="margin-top:20px">Active tables</h3><div class="list">${schema()?.tables.map(t=>`<div class="list-item"><span>${esc(t.name)} <span class="muted small">${t.columns.length} columns</span></span><button data-remove-table="${esc(t.name)}" class="danger">Remove</button></div>`).join('')||'<div class="empty">No tables.</div>'}</div></div></div>`}
+function importsPage(){return `<div class="card"><h3>Automatic SQL / schema import</h3><div class="notice">Choose the SchemaFlowsample SQL file or another SQL script. The importer detects CREATE TABLE definitions, column types, primary / foreign keys, INSERT rows, and row counts. Imported rows stay in this browser session.</div><div class="field"><label>Choose SQL, JSON, or CSV file</label><input id="importFile" type="file" accept=".sql,.csv,.json,.txt"></div><div class="toolbar"><button class="primary" id="processImport">Import and detect schema</button><button id="loadBuiltInSample">Load sample schema (1,000 rows)</button></div><div id="importPreview" class="bottom"></div></div><div class="card"><h3>What gets detected</h3><div class="chips"><span class="chip">Tables</span><span class="chip">Columns and types</span><span class="chip">Primary keys</span><span class="chip">Foreign keys</span><span class="chip">INSERT data</span><span class="chip">Row counts</span></div></div>`}
+function exportsPage(){return `<div class="card"><h3>Export workspace</h3><p class="small muted">Export the current query, schema registry, or query project.</p><div class="row"><div class="field"><label>Export type</label><select id="exportType"><option value="sql">SQL statement (.sql)</option><option value="schema">Schema registry (.json)</option><option value="project">Query project (.json)</option></select></div><div class="field"><label>Filename</label><input id="exportName" value="datapilot-export"></div></div><button class="primary" id="downloadExport">Generate download</button></div><div class="card"><h3>Current SQL</h3><pre class="code">${esc(state.sql||'-- No SQL generated yet.')}</pre></div>`}
+function workflowPage(){return `<div class="card"><h3>Workflow steps</h3><div class="field"><label>Step description</label><input id="stepName" placeholder="Aggregate monthly sales"></div><div class="field"><label>SQL statement</label><textarea id="stepSql" placeholder="SELECT ..."></textarea></div><button class="primary" id="addStep">Add workflow step</button><div class="list" style="margin-top:14px">${state.workflow.map((s,i)=>`<div class="list-item"><div><b>${i+1}. ${esc(s.name)}</b><div class="small muted">${esc(s.sql.slice(0,100))}</div></div><button class="danger" data-remove-step="${i}">Remove</button></div>`).join('')||'<div class="empty">No workflow steps yet.</div>'}</div><button id="combineWorkflow" style="margin-top:12px">Combine as CTE draft</button></div><div class="card"><h3>Workflow SQL</h3><pre class="code">${esc(state.sql||'-- Add steps, then combine.')}</pre></div>`}
+function historyPage(){return `<div class="card"><h3>Generated query history</h3><div class="list">${state.history.map((h,i)=>`<div class="list-item"><div><b>${new Date(h.time).toLocaleString()}</b><div class="small muted">${esc(h.sql.slice(0,130))}</div></div><button data-restore="${i}">Restore</button></div>`).reverse().join('')||'<div class="empty">No history yet. Generate a query to start a history.</div>'}</div></div>`}
+function validatorPage(){return `<div class="card"><h3>Local SQL checks</h3><div class="field"><label>SQL to validate</label><textarea id="validateInput">${esc(state.sql)}</textarea></div><button class="primary" id="runValidation">Run checks</button><div id="validationOutput" class="bottom"></div></div>`}
+function astPage(){return `<div class="card"><h3>Shared query model (AST draft)</h3><pre class="code">${esc(JSON.stringify(state.query,null,2))}</pre><h3>SQL text</h3><pre class="code">${esc(state.sql||'-- No SQL generated')}</pre></div>`}
+function connectionsPage(){return `<div class="card"><h3>Connection profiles</h3><div class="notice">A browser-only HTML file cannot safely connect directly to production databases or store credentials. Add a backend API that keeps secrets server-side and exposes restricted metadata and execution endpoints.</div><div class="split"><div class="field"><label>Profile name</label><input id="connName" placeholder="Reporting database"></div><div class="field"><label>Database engine</label><select id="connEngine"><option>PostgreSQL</option><option>Microsoft SQL Server</option><option>MySQL</option><option>SQLite</option><option>Oracle</option><option>IBM Db2</option></select></div></div><div class="field"><label>Backend API URL (optional placeholder)</label><input id="apiUrl" placeholder="https://your-api.example.com"></div><button id="saveConnection">Save local profile</button><div id="connectionList" class="list" style="margin-top:12px"></div></div>`}
+function bindPage(){nlBind();advBind();hbBind();gdBind();
+ $$('[data-tab]').forEach(b=>b.onclick=()=>{state.tab=b.dataset.tab;renderPage()});
+ if($('#sourceTable'))$('#sourceTable').onchange=e=>{state.query.table=e.target.value;renderPage()};
+ if($('#addCondition'))$('#addCondition').onclick=()=>{readVisual(false);state.query.conditions.push({column:cols()[0]||'',op:'=',value:''});renderPage()};
+ if($('#buildVisual'))$('#buildVisual').onclick=()=>{readVisual();generateVisual()};
+ if($('#saveSql'))$('#saveSql').onclick=()=>{state.sql=$('#sqlEditor').value;remember();updateInspector();renderPage()};
+ if($('#validateSql'))$('#validateSql').onclick=()=>validateText($('#sqlEditor').value);
+ if($('#copySql'))$('#copySql').onclick=()=>copy(state.sql);
+ if($('#buildProcedure'))$('#buildProcedure').onclick=()=>{let name=$('#procName').value,params=$('#procParams').value,body=$('#procBody').value;state.sql=state.dialect==='sqlserver'?`CREATE OR ALTER PROCEDURE ${name} ${params}\nAS\n${body}`:`CREATE PROCEDURE ${name}(${params})\n${body}`;remember();renderPage();updateInspector()};
+ if($('#createSchema'))$('#createSchema').onclick=createSchema;
+ if($('#addTable'))$('#addTable').onclick=addTable;
+ $$('[data-use-schema]').forEach(b=>b.onclick=()=>{state.activeSchema=b.dataset.useSchema;state.query.table=tableNames()[0]||'';refreshSchemaSelect();renderPage()});
+ $$('[data-delete-schema]').forEach(b=>b.onclick=()=>{if(state.schemas.length<2)return alert('Keep at least one schema.');state.schemas=state.schemas.filter(s=>s.id!==b.dataset.deleteSchema);state.activeSchema=state.schemas[0].id;refreshSchemaSelect();renderPage()});
+ $$('[data-remove-table]').forEach(b=>b.onclick=()=>{schema().tables=schema().tables.filter(t=>t.name!==b.dataset.removeTable);renderPage()});
+ if($('#processImport'))$('#processImport').onclick=processImport;
+ if($('#loadBuiltInSample'))$('#loadBuiltInSample').onclick=()=>{state.activeSchema=demoSchema.id;refreshSchemaSelect();let box=$('#importPreview');box.innerHTML='<p class="success">Sample schema loaded: 5 tables and 1,000 expected rows. Import the companion .sql file to load actual sample records into the in-browser data preview.</p>';renderPage();setPage('explorer')};
+ $$('[data-preview-table]').forEach(b=>b.onclick=()=>showTablePreview(b.dataset.previewTable));
+
+ if($('#downloadSampleSchema'))$('#downloadSampleSchema').onclick=()=>download('schema-example.json',JSON.stringify({name:'new_schema',tables:[{name:'example_table',columns:[{name:'id',type:'INTEGER',primaryKey:true}]}]},null,2),'application/json');
+ if($('#downloadExport'))$('#downloadExport').onclick=downloadExport;
+ if($('#addStep'))$('#addStep').onclick=()=>{if(!$('#stepName').value.trim()||!$('#stepSql').value.trim())return alert('Enter a step name and SQL.');state.workflow.push({name:$('#stepName').value,sql:$('#stepSql').value});renderPage()};
+ $$('[data-remove-step]').forEach(b=>b.onclick=()=>{state.workflow.splice(+b.dataset.removeStep,1);renderPage()});
+ if($('#combineWorkflow'))$('#combineWorkflow').onclick=combineWorkflow;
+ $$('[data-restore]').forEach(b=>b.onclick=()=>{state.sql=state.history[+b.dataset.restore].sql;state.tab='editor';setPage('workspace')});
+ if($('#runValidation'))$('#runValidation').onclick=()=>validateText($('#validateInput').value,'#validationOutput');
+ if($('#saveConnection'))$('#saveConnection').onclick=()=>{let arr=qfLoad();arr.push({name:$('#connName').value,engine:$('#connEngine').value,url:$('#apiUrl').value});localStorage.setItem('qfConnections',JSON.stringify(arr));showConnections()};
+ if($('#conditions'))$('#conditions').addEventListener('click',e=>{if(e.target.classList.contains('remove-cond')){e.target.closest('.condition').remove();readVisual(false)}});
+}
+function readVisual(includeExtras=true){state.query.table=$('#sourceTable')?.value||state.query.table;state.query.alias=$('#tableAlias')?.value||'t';state.query.columns=($('#selectColumns')?.value||'*').split(',').map(x=>x.trim()).filter(Boolean);state.query.conditions=$$('#conditions .condition').map(r=>({column:r.querySelector('.cond-col').value,op:r.querySelector('.cond-op').value,value:r.querySelector('.cond-val').value}));if(includeExtras){state.query.groupBy=($('#groupBy').value||'').split(',').map(x=>x.trim()).filter(Boolean);state.query.orderBy=($('#orderBy').value||'').split(',').map(x=>{let p=x.trim().split(/\s+/);return{column:p[0],direction:(p[1]||'ASC').toUpperCase()}});state.query.limit=$('#limit').value}}
+function quote(id){id=String(id);return state.dialect==='mysql'?'`'+id.replace(/`/g,'``')+'`':state.dialect==='sqlserver'?'['+id.replace(/]/g,']]')+']':'"'+id.replace(/"/g,'""')+'"'}
+function generateVisual(){let q=state.query,sql=`SELECT ${$('#queryType')?.value==='distinct'?'DISTINCT ':''}${q.columns.join(', ')}\nFROM ${quote(q.table)} ${q.alias||''}`;if(q.conditions.length)sql+='\nWHERE '+q.conditions.map(c=>conditionSQL(c)).join(' AND ');if(q.groupBy.length)sql+='\nGROUP BY '+q.groupBy.join(', ');if(q.orderBy.length)sql+='\nORDER BY '+q.orderBy.map(o=>o.column+' '+o.direction).join(', ');if(q.limit)sql+=limitClause(+q.limit,q.orderBy.length>0);state.sql=sql+';';remember();$('#sqlPreview').textContent=state.sql;updateInspector()}
+function conditionSQL(c){return caseCondition(c.column,c.op,c.value)}
+function createSchema(){let n=$('#newSchemaName').value.trim();if(!n)return alert('Enter a schema name.');let s={id:crypto.randomUUID(),name:n,database:$('#newDatabase').value||'local',dialect:state.dialect,tables:[]};state.schemas.push(s);state.activeSchema=s.id;refreshSchemaSelect();renderPage()}
+function addTable(){let n=$('#newTableName').value.trim(),lines=$('#newTableColumns').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!n||!lines.length)return alert('Enter a table name and at least one column.');let columns=lines.map(line=>{let p=line.split(/\s+/);return[p[0],p.slice(1).filter(x=>x!=='PK').join(' ')||'TEXT',p.includes('PK')?'PK':'']});schema().tables.push({name:n,columns});renderPage()}
+function splitSQLValues(block){
+ let rows=[],i=0;
+ while(i<block.length){
+   while(i<block.length && (/\s|,/.test(block[i]) || block[i]===';')) i++;
+   if(block[i]!=='('){i++;continue;}
+   i++;let vals=[],buf='',quoted=false,depth=0;
+   while(i<block.length){
+     let ch=block[i];
+     if(ch==="'" && block[i+1]==="'" && quoted){buf+="''";i+=2;continue;}
+     if(ch==="'" ){quoted=!quoted;buf+=ch;i++;continue;}
+     if(!quoted && ch==='('){depth++;buf+=ch;i++;continue}
+     if(!quoted && ch===')' && depth>0){depth--;buf+=ch;i++;continue}
+     if(!quoted && depth===0 && (ch===','||ch===')')){
+       vals.push(parseSQLLiteral(buf.trim()));buf='';
+       if(ch===')'){i++;break} i++;continue;
+     }
+     buf+=ch;i++;
+   }
+   if(vals.length)rows.push(vals);
+ }
+ return rows;
+}
+function parseSQLLiteral(v){
+ if(/^NULL$/i.test(v))return null;
+ if(/^'.*'$/.test(v))return v.slice(1,-1).replace(/''/g,"'");
+ if(/^-?\d+(?:\.\d+)?$/.test(v))return Number(v);
+ return v;
+}
+function parseCreateTables(sql){
+ const found=[];const re=/CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?((?:["`\[]?\w+["`\]]?\s*\.\s*)*["`\[]?\w+["`\]]?)\s*\(([\s\S]*?)\)\s*;/ig;let m;
+ while((m=re.exec(sql))){
+   const tableName=m[1].split('.').pop().replace(/["`\[\]]/g,'');
+   const body=m[2],parts=[];let token='',depth=0,quoteChar=null;
+   for(let i=0;i<body.length;i++){let ch=body[i];if(quoteChar){token+=ch;if(ch===quoteChar)quoteChar=null;continue}if(ch==='"'||ch==="'"||ch==='`'){quoteChar=ch;token+=ch;continue}if(ch==='(')depth++;if(ch===')')depth--;if(ch===','&&depth===0){parts.push(token.trim());token=''}else token+=ch}if(token.trim())parts.push(token.trim());
+   let columns=[],foreign=[],pkCols=[];
+   for(let part of parts){
+     let fk=part.match(/FOREIGN\s+KEY\s*\(([^)]+)\)\s*REFERENCES\s+([\w.]+)\s*\(([^)]+)\)/i);
+     if(fk){foreign.push([tableName,fk[1].trim(),fk[2].split('.').pop(),fk[3].trim()]);continue}
+     {const pk=part.match(/^(?:CONSTRAINT\s+\S+\s+)?PRIMARY\s+KEY\s*\(([^)]+)\)/i);if(pk)pkCols.push(...pk[1].split(',').map(x=>x.trim().replace(/["`\[\]]/g,'')))}
+     if(/^(CONSTRAINT|PRIMARY\s+KEY|UNIQUE|CHECK|FOREIGN\s+KEY)/i.test(part))continue;
+     let cm=part.match(/^["`\[]?([\w]+)["`\]]?\s+(.+)$/);if(!cm)continue;
+     let cname=cm[1],rest=cm[2].replace(/,\s*$/,'');
+     let typ=(rest.match(/^([A-Z]+(?:\s*\([^)]*\))?(?:\s+(?:PRECISION|VARYING))?)/i)||[])[1]||'TEXT';
+     let key=/PRIMARY\s+KEY/i.test(rest)?'PK':/REFERENCES/i.test(rest)?'FK':'';
+     columns.push([cname,typ.toUpperCase(),key]);
+     let inline=rest.match(/REFERENCES\s+([\w.]+)\s*\(([^)]+)\)/i);if(inline)foreign.push([tableName,cname,inline[1].split('.').pop(),inline[2].trim()]);
+   }
+   columns.forEach(c=>{if(pkCols.includes(c[0]))c[2]='PK'});foreign.forEach(f=>{const c=columns.find(x=>x[0]===f[1].replace(/["`\[\]]/g,''));if(c&&!c[2])c[2]='FK'});found.push({name:tableName,columns,foreign});
+ }
+ return found;
+}
+function importSQL(content){
+ const detected=parseCreateTables(content);if(!detected.length)throw new Error('No CREATE TABLE statements were detected.');
+ content=content.replace(/INSERT\s+INTO\s+((?:["`\\[]?\\w+["`\\]]?\\s*\\.\\s*)*["`\\[]?\\w+["`\\]]?)\s+VALUES/ig,(m,n)=>{const nm=n.split('.').pop().replace(/["`\[\]\s]/g,''),t=detected.find(x=>x.name.toLowerCase()===nm.toLowerCase());return t?`INSERT INTO ${n} (${t.columns.map(c=>c[0]).join(', ')}) VALUES`:m});
+ const importedTables=detected.map(t=>({...t,rowCount:0}));
+ const rowData={};
+ const ins=/INSERT\s+INTO\s+((?:["`\[]?\w+["`\]]?\s*\.\s*)*["`\[]?\w+["`\]]?)\s*\(([^)]+)\)\s*VALUES\s*((?:'(?:[^']|'')*'|[^;'])*);/ig;let m;
+ while((m=ins.exec(content))){
+   const name=m[1].split('.').pop().replace(/["`\[\]]/g,'');
+   const table=importedTables.find(t=>t.name.toLowerCase()===name.toLowerCase());if(!table)continue;
+   const names=m[2].split(',').map(x=>x.trim().replace(/["`\[\]]/g,''));
+   const rows=splitSQLValues(m[3]);rowData[name]=rowData[name]||[];
+   rows.forEach(values=>{let obj={};names.forEach((n,i)=>obj[n]=values[i]??null);rowData[name].push(obj)});
+ }
+ const cl=x=>x.trim().split('.').pop().replace(/["`\[\]]/g,'');for(const am of content.matchAll(/ALTER\s+TABLE\s+(?:ONLY\s+)?((?:["`\\[]?\\w+["`\\]]?\\s*\\.\\s*)*["`\\[]?\\w+["`\\]]?)\s+ADD\s+(?:CONSTRAINT\s+\S+\s+)?FOREIGN\s+KEY\s*\(([^)]+)\)\s*REFERENCES\s+((?:["`\\[]?\\w+["`\\]]?\\s*\\.\\s*)*["`\\[]?\\w+["`\\]]?)\s*\(([^)]+)\)/ig)){const t=importedTables.find(x=>x.name.toLowerCase()===cl(am[1]).toLowerCase());if(t){t.foreign=t.foreign||[];t.foreign.push([t.name,cl(am[2]),cl(am[3]),cl(am[4])]);const c=t.columns.find(x=>x[0]===cl(am[2]));if(c&&!c[2])c[2]='FK'}}
+ importedTables.forEach(t=>t.rowCount=(rowData[t.name]||[]).length);
+ const relations=importedTables.flatMap(t=>t.foreign||[]);
+ const next={id:crypto.randomUUID(),name:'imported_'+new Date().toISOString().slice(0,10),database:'SQL file import',dialect:state.dialect,tables:importedTables,relations};
+ state.schemas.push(next);state.activeSchema=next.id;state.results=rowData;state.query.table=importedTables[0]?.name||'';
+ refreshSchemaSelect();return {tables:importedTables.length,rows:Object.values(rowData).reduce((n,a)=>n+a.length,0),relations:relations.length};
+}
+function processImport(){
+ let f=$('#importFile').files[0];if(!f)return alert('Choose a file first.');
+ let reader=new FileReader();reader.onload=()=>{
+  const content=String(reader.result),out=$('#importPreview');
+  try{
+   if(/\.sql$/i.test(f.name)){
+    let result=importSQL(content);
+    out.innerHTML=`<p class="success">Import complete. Detected ${result.tables} tables, ${result.rows.toLocaleString()} inserted records, and ${result.relations} foreign-key relationships.</p><div class="metrics"><div class="card"><div class="metric">${result.tables}</div><div class="metric-label">Tables</div></div><div class="card"><div class="metric">${result.rows.toLocaleString()}</div><div class="metric-label">Imported rows</div></div><div class="card"><div class="metric">${result.relations}</div><div class="metric-label">Relationships</div></div></div><p class="small muted">The imported schema is now selected. Open Database Explorer and choose Preview data on any table.</p>`;
+    setPage('explorer');
+   }else if(/\.json$/i.test(f.name)){
+    let obj=JSON.parse(content),tables=obj.tables||obj.schemas?.[0]?.tables;if(!tables)throw new Error('JSON does not contain a tables array.');
+    let next={id:crypto.randomUUID(),name:obj.name||'imported_json',database:'JSON import',dialect:state.dialect,tables:tables.map(t=>({name:t.name,columns:(t.columns||[]).map(c=>Array.isArray(c)?c:[c.name,c.type||'TEXT',c.primaryKey?'PK':'']),rowCount:t.rowCount||0})),relations:obj.relations||[]};
+    state.schemas.push(next);state.activeSchema=next.id;refreshSchemaSelect();out.innerHTML='<p class="success">JSON schema imported. The new schema is active.</p>';renderPage();
+   }else if(/\.csv$/i.test(f.name)){
+    let lines=content.split(/\r?\n/).filter(Boolean),head=lines[0].split(',').map(x=>x.trim()),rows=lines.slice(1).map(line=>line.split(','));
+    let name=f.name.replace(/\.csv$/i,'').replace(/[^\w]/g,'_');let table={name,columns:head.map(h=>[h,'TEXT','']),rowCount:rows.length};
+    let next={id:crypto.randomUUID(),name:'csv_'+name,database:'CSV import',dialect:state.dialect,tables:[table],relations:[]};state.schemas.push(next);state.activeSchema=next.id;state.results[name]=rows.map(r=>Object.fromEntries(head.map((h,i)=>[h,r[i]??null])));refreshSchemaSelect();out.innerHTML=`<p class="success">CSV imported: ${rows.length} rows and ${head.length} columns.</p>`;renderPage();
+   }else throw new Error('Supported imports: .sql, .json, and .csv.');
+  }catch(e){out.innerHTML=`<p class="error">Import failed: ${esc(e.message)}</p>`}
+ };reader.readAsText(f);
+}
+function showTablePreview(name){
+ const target=$('#tablePreview'),rows=state.results[name]||[],table=schema()?.tables.find(t=>t.name===name);
+ if(!target)return;
+ if(!rows.length){target.innerHTML=`<div class="notice">Table <b>${esc(name)}</b> is registered with ${table?.rowCount||0} expected rows, but no row data is loaded. Import the SQL data file to preview records.</div>`;return}
+ let headers=table?.columns.map(c=>c[0])||Object.keys(rows[0]);
+ target.innerHTML=`<h3>${esc(name)} · ${rows.length} imported rows</h3><div class="table-wrap"><table><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,100).map(r=>`<tr>${headers.map(h=>`<td>${esc(r[h])}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="small muted">Showing ${Math.min(rows.length,100)} of ${rows.length} rows.</p>`;
+}
+function downloadExport(){let type=$('#exportType').value,name=$('#exportName').value||'datapilot-export';if(type==='sql')download(name+'.sql',state.sql||'-- Empty SQL','text/sql');else if(type==='schema')download(name+'.json',JSON.stringify(state.schemas,null,2),'application/json');else download(name+'.json',JSON.stringify({version:1,dialect:state.dialect,schemas:state.schemas,query:state.query,sql:state.sql,workflow:state.workflow},null,2),'application/json')}
+function combineWorkflow(){if(!state.workflow.length)return;let ctes=state.workflow.map((s,i)=>`step_${i+1} AS (\n${s.sql.replace(/;\s*$/,'')}\n)`).join(',\n');state.sql=`WITH ${ctes}\nSELECT * FROM step_${state.workflow.length};`;remember();renderPage();updateInspector()}
+function validateText(sql,target){let issues=[];const stripped=sql.replace(/'(?:[^']|'')*'/g,"''").replace(/--[^\n]*/g,'').replace(/\/\*[\s\S]*?\*\//g,'');if(!sql.trim())issues.push('SQL is empty.');let opens=(stripped.match(/\(/g)||[]).length,closes=(stripped.match(/\)/g)||[]).length;if(opens!==closes)issues.push(`Unbalanced parentheses (${opens} opening, ${closes} closing).`);let cases=(stripped.match(/\bCASE\b/ig)||[]).length,ends=(stripped.match(/\bEND\b/ig)||[]).length;if(cases>ends)issues.push('Possible missing END for CASE expression.');if(/SELECT\s+\*/i.test(stripped))issues.push('SELECT * detected. Consider selecting only required columns.');if(/\b(DROP|TRUNCATE|DELETE)\b/i.test(stripped))issues.push('Destructive statement detected. Require explicit approval and a transaction in production.');if(/--|\/\*/.test(sql)){}if(!/\b(SELECT|INSERT|UPDATE|DELETE|CREATE|ALTER|DROP|WITH|EXEC|CALL)\b/i.test(stripped))issues.push('No recognized SQL statement keyword found.');let html=issues.length?`<div class="notice">${issues.map(esc).join('<br>')}</div>`:'<p class="success">No basic structural issues detected. This is not a full SQL parser or database validation.</p>';if(target)$(target).innerHTML=html;else alert(issues.join('\n')||'No basic structural issues detected.');return issues}
+function remember(){if(state.sql)state.history.push({sql:state.sql,time:Date.now()});updateInspector()}
+function updateInspector(){let sql=state.sql||'';$('#queryStatus').textContent=sql?'SQL generated · local only':'Ready to build';$('#queryStatus').className=sql?'success':'';$('#queryMeta').textContent=sql?`${sql.split('\n').length} lines · ${sql.length} characters`:'No query generated yet.';let refs=[...new Set((sql.match(/(?:FROM|JOIN)\s+["`\[]?([\w.]+)/ig)||[]).map(x=>x.replace(/^(FROM|JOIN)\s+/i,'').replace(/["`\[\]]/g,'')))];$('#schemaRefs').textContent=refs.join(', ')||'No references detected.';$('#params').textContent=(sql.match(/\$\d+|\?|@[a-zA-Z_]\w*/g)||[]).join(', ')||'No parameters detected.';$('#astSummary').textContent=sql?`${state.query.type.toUpperCase()} model · ${state.query.conditions.length} conditions · ${state.query.joins.length} joins`:'Select or generate a query.'}
+function copy(t){navigator.clipboard?.writeText(t).then(()=>alert('Copied to clipboard.')).catch(()=>alert('Clipboard access unavailable.'))}
+function download(name,data,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+function showConnections(){let a=qfLoad();$('#connectionList').innerHTML=a.map(x=>`<div class="list-item"><span>${esc(x.name)} <small class="muted">${esc(x.engine)} · ${esc(x.url||'No API URL')}</small></span></div>`).join('')||'<p class="muted small">No profiles saved.</p>'}
+$('#nav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)setPage(b.dataset.page)});
+$('#activeSchema').onchange=e=>{state.activeSchema=e.target.value;state.query.table=tableNames()[0]||'';renderPage()};
+$('#dialect').onchange=e=>{state.dialect=e.target.value;if(schema())schema().dialect=state.dialect};
+$('#formatBtn').onclick=()=>{if(!state.sql)return;state.sql=state.sql.replace(/\s+/g,' ').replace(/\s+(FROM|WHERE|GROUP BY|HAVING|ORDER BY|LEFT JOIN|RIGHT JOIN|INNER JOIN|FULL OUTER JOIN|LIMIT)\s+/gi,'\n$1 ');remember();if(state.page==='workspace')renderPage();else renderPage()};
+$('#newQueryBtn').onclick=()=>{state.query={type:'select',table:tableNames()[0]||'',alias:'t',columns:['*'],conditions:[],joins:[],groupBy:[],orderBy:[],limit:'',caseExpr:[]};state.sql='';state.tab='natural';setPage('workspace')};
+$('#exportProjectBtn').onclick=()=>download('datapilot-project.json',JSON.stringify({version:1,dialect:state.dialect,schemas:state.schemas,query:state.query,sql:state.sql,workflow:state.workflow},null,2),'application/json');
+/* ===== v2: schema-driven interpreter, type-ahead, Query Builder ===== */
+const SYN=[['salary','pay','wage','earn','earning','earnings','earns','income','compensation','sal','paid','making'],['hire','hired','hiring','join','joined'],['department','dept','division','team'],['manager','mgr','supervisor','boss'],['employee','staff','worker','personnel','emp'],['customer','client','buyer','cust'],['order','purchase','sale'],['amount','total','value','price','cost','revenue'],['name','called','named'],['email','mail'],['phone','mobile','tel'],['city','town','location'],['status','state'],['quantity','qty'],['date','day','when','time'],['address','addr']];
+const stem=w=>{w=String(w).toLowerCase();return /ies$/.test(w)?w.slice(0,-3)+'y':/(ss|us|is)$/.test(w)?w:/(ses|xes|ches|shes)$/.test(w)?w.slice(0,-2):/s$/.test(w)?w.slice(0,-1):w};
+const SYNS=SYN.map(g=>g.map(stem));
+function ed(a,b){const r=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let p=r[0];r[0]=i;for(let j=1;j<=b.length;j++){const o=r[j];r[j]=Math.min(r[j]+1,r[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=o}}return r[b.length]}
+function lex(a,b){a=stem(a);b=stem(b);if(a===b)return 1;if(SYNS.some(g=>g.includes(a)&&g.includes(b)))return .92;if(a.length>=3&&b.startsWith(a))return .85;if(b.length>=3&&a.startsWith(b))return .8;const m=Math.max(a.length,b.length);if(m>=4){const s=1-ed(a,b)/m;if(s>=.74)return s*.9}return 0}
+const kindOf=t=>{t=String(t).toUpperCase();return /INT|NUM|DEC|FLOAT|REAL|DOUBLE|MONEY|SERIAL/.test(t)?'num':/DATE|TIME/.test(t)?'date':/BOOL|BIT/.test(t)?'bool':'text'};
+function idx(){return(schema()?.tables||[]).map(t=>({name:t.name,toks:t.name.toLowerCase().split(/[_\W]+/).filter(Boolean),cols:t.columns.map(c=>({name:c[0],type:c[1]||'',key:c[2]||'',toks:c[0].toLowerCase().split(/[_\W]+/).filter(Boolean),kind:kindOf(c[1]||'')}))}))}
+const colKind=(t,c)=>idx().find(x=>x.name===t)?.cols.find(y=>y.name===c)?.kind||'text';
+function related(t,I){const out=[];for(const r of schema()?.relations||[]){const o=r[0]===t.name?r[2]:r[2]===t.name?r[0]:null;const ot=o&&I.find(x=>x.name===o);if(ot&&!out.includes(ot))out.push(ot)}return out}
+const termScore=(tt,toks)=>tt.length?tt.reduce((s,w)=>s+Math.max(0,...toks.map(x=>lex(w,x))),0)/tt.length-.02*Math.max(0,toks.length-tt.length):0;
+function resolveCol(tt,main,I,v,kw){if(!tt.length)return null;const c=[];main.cols.forEach(x=>c.push({t:main,c:x,r:0}));related(main,I).forEach(o=>o.cols.forEach(x=>c.push({t:o,c:x,r:1})));
+ c.forEach(x=>{let s=termScore(tt,x.c.toks);const key=x.c.key||/_id$/.test(x.c.name);if(v){if(key&&!v.num)s-=.35;if(x.c.kind==='text'&&!v.num)s+=.05;if(x.c.kind==='num'&&v.num)s+=.05}if(x.r){s-=.02;if(tt.some(w=>x.t.toks.some(y=>lex(w,y)>=.85)))s+=.08}if(kw&&x.c.kind!==kw)s-=1;x.s=s});
+ c.sort((a,b)=>b.s-a.s);return c[0]&&c[0].s>=.6?{...c[0],alts:c.slice(1,4).filter(a=>a.s>=.5&&c[0].s-a.s<.2)}:null}
+const STOP=new Set('them it results do include values value not find show list get give me all the of whose who that with which have has had is are was were a an and or in on for from to by their his her its those these please display select fetch where records record rows row people'.split(' '));
+const BND=new Set('and or then sort order group limit per each sorted ordered but where'.split(' '));
+const OPS=[['>=','greater than or equal to|at least|no less than|not less than|minimum of|>='],['<=','less than or equal to|at most|no more than|not more than|maximum of|<='],['>','greater than|more than|higher than|bigger than|exceeding|exceeds|above|over|>'],['<','less than|lower than|smaller than|fewer than|below|under|<'],['<>',"not equal to|is not|isnt|isn't|does not equal|different from|other than|<>|!="],['START','starts with|start with|starting with|begins with|begin with|beginning with|starts|begins'],['END','ends with|end with|ending with|ends'],['LIKE','contains|containing|contain|includes|include'],['=','equal to|equals|equal|exactly|is|are|named|called|=']];
+const OPL=[];OPS.forEach(([o,s])=>s.split('|').forEach(p=>OPL.push([o,p.split(' ')])));OPL.sort((a,b)=>b[1].length-a[1].length);
+const mop=(T,i)=>{for(const[op,ph]of OPL)if(ph.every((p,k)=>T[i+k]&&!T[i+k].q&&!T[i+k].used&&T[i+k].low===p))return{op,len:ph.length};return null};
+const UNITS={day:'day',days:'day',week:'week',weeks:'week',month:'month',months:'month',year:'year',years:'year'};
+const STATUSW=['active','inactive','completed','pending','cancelled','canceled','shipped','delivered','open','closed','paid','unpaid'];
+const AGG={avg:'AVG',average:'AVG',mean:'AVG',sum:'SUM',total:'SUM',max:'MAX',maximum:'MAX',min:'MIN',minimum:'MIN'};
+function tok(text){const t=[];text=String(text).replace(/(\d),(?=\d{3}\b)/g,'$1').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"');const re=/"([^"]*)"|'([^']*)'|([^\s,;?!]+)/g;let m;while((m=re.exec(text))){const q=m[1]!==undefined||m[2]!==undefined;let raw=q?(m[1]??m[2]):m[3].replace(/\.+$/,'').replace(/^['"]|['"]$/g,'');if(!raw)continue;if(!q&&/^[A-Za-z_]\w*\.[A-Za-z_]\w*$/.test(raw)){raw.split('.').forEach(p=>t.push({raw:p,low:p.toLowerCase()}));continue}if(!q){const mm=/^(.+?)(>=|<=|<>|!=|>|<|=)(.+)$/.exec(raw);if(mm){[mm[1],mm[2],mm[3]].forEach(x=>t.push({raw:x,low:x.toLowerCase()}));continue}}t.push({raw,low:raw.toLowerCase(),q})}return t}
+function mk(ts){const s=ts.map(x=>x.raw).join(' '),m=!ts[0].q&&ts.length===1&&s.match(/^\$?(\d+(?:\.\d+)?)(k|m)?$/i);if(m)return{num:true,text:String(+m[1]*({k:1e3,m:1e6}[(m[2]||'').toLowerCase()]||1))};return{num:false,text:s}}
+function valAt(T,j){const out=[];while(j<T.length&&out.length<4){const w=T[j];if(w.used)break;if(!w.q&&(BND.has(w.low)||(out.length&&STOP.has(w.low))))break;out.push(w);j++;if(w.q||/^\$?\d/.test(w.low))break}return{toks:out,end:j}}
+function term(T,i,main,I,v,kw){const arr=[];for(let j=i-1;j>=0&&arr.length<3;j--){if(T[j].q||BND.has(T[j].low))break;if(T[j].used||STOP.has(T[j].low))continue;arr.unshift(j)}let best=null;for(let l=1;l<=arr.length;l++){const ix=arr.slice(-l),r=resolveCol(ix.flatMap(j=>T[j].low.split('_')),main,I,v,kw);if(r&&(!best||r.s>best.r.s+.001))best={r,idxs:ix}}return best||{r:null,idxs:arr.slice(-1)}}
+function after(T,i,main,I){while(T[i]&&(['by','of','the'].includes(T[i].low)||T[i].dir)){T[i].used=true;i++}const arr=[];for(let j=i;j<T.length&&arr.length<2;j++){if(T[j].used||STOP.has(T[j].low)||BND.has(T[j].low)||AGG[T[j].low])break;arr.push(j)}for(let l=arr.length;l>0;l--){const r=resolveCol(arr.slice(0,l).flatMap(j=>T[j].low.split('_')),main,I);if(r){arr.slice(0,l).forEach(j=>T[j].used=true);return r}}return null}
+function dateAt(T,i){if(T[i].q)return null;const a=T[i].low,b=T[i+1]?.low,c=T[i+2]?.low;
+ if(a==='today')return{n:1,spec:{t:'p',u:'day',k:0}};if(a==='yesterday')return{n:1,spec:{t:'p',u:'day',k:-1}};
+ if(['last','past','previous'].includes(a)&&/^\d+$/.test(b||'')&&UNITS[c])return{n:3,spec:{t:'r',n:+b,u:UNITS[c]}};
+ if(a==='past'&&UNITS[b])return{n:2,spec:{t:'r',n:1,u:UNITS[b]}};
+ if(['last','previous'].includes(a)&&UNITS[b])return{n:2,spec:{t:'p',u:UNITS[b],k:-1}};
+ if(['this','current'].includes(a)&&UNITS[b])return{n:2,spec:{t:'p',u:UNITS[b],k:0}};
+ if(a==='next'&&UNITS[b])return{n:2,spec:{t:'p',u:UNITS[b],k:1}};
+ if(['in','since','before','after','during'].includes(a)&&/^(19|20)\d\d$/.test(b||''))return{n:2,spec:{t:'y',y:+b,c:a}};return null}
+const refOf=r=>({table:r.t.name,column:r.c.name});
+function fromR(r,word,mainName){if(!r)return{table:'',column:'',note:`I couldn't match "${word}" to a column in ${mainName}. Choose the right one below.`};return{table:r.t.name,column:r.c.name,note:r.alts.length?`"${word}" could also mean: ${r.alts.map(a=>a.t.name+'.'+a.c.name).join(', ')}. Change it below if needed.`:''}}
+function interpret(text,force){
+ const I=idx(),T=tok(text);if(!I.length||!T.length)return null;let best=null;
+ T.forEach((w,i)=>{if(w.q||STOP.has(w.low)||((w.low==='order'||w.low==='group'||w.low==='sort')&&(T[i+1]?.low==='by'||/^(asc|desc|ascending|descending)$/.test(T[i-1]?.low||'')))||/^(per|each|by)$/.test(T[i-1]?.low||''))return;for(const t of I){const sc=Math.max(...t.toks.map(x=>lex(w.low,x)),lex(w.low,t.name.toLowerCase()));if(sc>=.8&&(!best||sc>best.sc+.001))best={t,sc,i}}});
+ let main=best?.t||(force&&I.find(t=>t.name===force))||null;const notes=[],followUp=!!(force&&!best&&main);if(best)T[best.i].used=true;
+ if(!main){let bn=0,bt=null;for(const t of I){let n=0;for(const w of T){if(w.q||STOP.has(w.low)||/^\d/.test(w.low))continue;n+=t.cols.filter(c=>termScore([w.low],c.toks)>=.6).length}if(n>bn){bn=n;bt=t}}main=bt||I.find(t=>t.name===state.query.table)||I[0];notes.push(bt?`No table name found, so I picked "${main.name}" because its columns match your words. Change it below if that's wrong.`:`I didn't recognise a table name, so I used "${main.name}". Change it below if that's wrong.`)}
+ let distinct=false;T.forEach((w,i)=>{if(!w.q&&['duplicate','duplicates','duplicated','distinct','unique'].includes(w.low)){distinct=true;w.used=true;if(T[i-1]&&['remove','delete','eliminate','drop','exclude','no','without'].includes(T[i-1].low))T[i-1].used=true}});
+ const NEGW=['not','exclude','excluding','except','without','no',"don't",'do'];
+ const nulls=[];T.forEach((w,i)=>{if(!w.q&&!w.used&&['null','nulls','blank','empty'].includes(w.low)&&T.slice(Math.max(0,i-4),i).some(x=>NEGW.includes(x.low)&&x.low!=='do')){T.slice(Math.max(0,i-4),i).forEach(x=>{if(['not','exclude','without','no',"don't",'do','include','values','value'].includes(x.low))x.used=true});w.used=true;const nx=T[i+1];if(nx&&['values','value'].includes(nx.low))nx.used=true;nulls.push(i)}});
+ let cs=null;const F=[],add=o=>F.push({kind:'cmp',table:'',column:'',op:'=',v:'',note:'',...o});
+ nulls.forEach(i=>{const t=term(T,i,main,I,null);if(t.r)t.idxs.forEach(j=>T[j].used=true);add({op:'IS NOT NULL',...fromR(t.r,t.idxs.map(j=>T[j].raw).join(' ')||'value',main.name)})});
+ for(let i=0;i<T.length;i++){const w=T[i];if(w.used||w.q)continue;
+  if((w.low==='if'||w.low==='when')&&T.slice(i+1).some(x=>x.low==='then')){cs=parseCase(T,i,main,I,F);for(let k=i;k<T.length;k++)T[k].used=true;break}
+  if(['no','without','missing','lacking'].includes(w.low)){const arr=[];for(let j=i+1;j<T.length&&arr.length<2;j++){if(T[j].used||STOP.has(T[j].low)||BND.has(T[j].low))break;arr.push(j)}
+   if(arr.length){let r=null,u=arr;for(let l=arr.length;l>0&&!r;l--){u=arr.slice(0,l);r=resolveCol(u.flatMap(j=>T[j].low.split('_')),main,I)}w.used=true;u.forEach(j=>T[j].used=true);add({op:'IS NULL',...fromR(r,u.map(j=>T[j].raw).join(' '),main.name)});i=u[u.length-1];continue}}
+  let d=rangeAt(T,i)||dateAt(T,i);if(d&&d.yy){const t0=term(T,i,main,I,null);if(t0.r&&t0.r.c.kind==='num')d=null}if(d){for(let k=0;k<d.n;k++)T[i+k].used=true;const t=term(T,i,main,I,null,'date');let col=t.r,note='';if(t.r)t.idxs.forEach(j=>T[j].used=true);
+   else{const dc=main.cols.filter(c=>c.kind==='date');if(dc.length){col={t:main,c:dc[0],alts:dc.slice(1).map(c=>({t:main,c}))};note=`No date column was named, so I used ${dc[0].name}.`}}
+   const b=fromR(col,'date',main.name);add({kind:'date',spec:d.spec,...b,note:note||b.note});i+=d.n-1;continue}
+  if(w.low==='between'&&T[i+1]&&['and','to'].includes(T[i+2]?.low)&&T[i+3]){const a=mk([T[i+1]]),c=mk([T[i+3]]),t=term(T,i,main,I,a);[0,1,2,3].forEach(k=>T[i+k].used=true);if(t.r)t.idxs.forEach(j=>T[j].used=true);add({op:'BETWEEN',v:`${a.text} AND ${c.text}`,...fromR(t.r,t.idxs.map(j=>T[j].raw).join(' ')||'value',main.name)});i+=3;continue}
+  if(w.low==='in'&&i>0&&T[i+1]&&!T[i+1].used&&!STOP.has(T[i+1].low)&&mIdx(T[i+1].low)<0&&!/^\d/.test(T[i+1].low)&&!UNITS[T[i+1].low]){
+   if(!T[i-1].used&&!STOP.has(T[i-1].low)){const r=resolveCol(T[i+1].low.split('_'),main,I,null);if(r&&r.c.kind==='text'){T[i+1].used=true;w.used=true;T[i-1].used=true;add({op:'LIKE',v:T[i-1].raw,...fromR(r,T[i+1].raw,main.name)});i++;continue}}
+   else if(T[i-1].used&&!resolveCol(T[i+1].low.split('_'),main,I,null)){const nc=related(main,I).map(o=>({o,c:o.cols.find(c=>c.kind==='text'&&c.toks.includes('name'))})).find(x=>x.c);
+    if(nc){const ng=T.slice(Math.max(0,i-4),i).filter(x=>['exclude','excluding','except','without','not'].includes(x.low));ng.forEach(x=>x.used=true);add({op:ng.length?'<>':'=',v:T[i+1].raw,table:nc.o.name,column:nc.c.name,note:`Guessed that "${T[i+1].raw}" is a value of ${nc.o.name}.${nc.c.name}. Change the column if that's wrong.`});w.used=T[i+1].used=true;i++;continue}}}
+  if(STATUSW.includes(w.low)){const r=resolveCol(['status'],main,I,{num:false});if(r){const ng=T.slice(Math.max(0,i-3),i).filter(x=>['exclude','excluding','except','without','not'].includes(x.low));ng.forEach(x=>x.used=true);w.used=true;add({op:ng.length?'<>':'=',v:w.raw,...fromR(r,'status',main.name),note:`I assumed "${w.raw}" is a value of ${r.c.name}. Please confirm which value your data actually uses.`});continue}}
+  const m=mop(T,i);if(m){const vv=valAt(T,i+m.len);if(!vv.toks.length)continue;const v=mk(vv.toks);let op=m.op;const t=term(T,i,main,I,v);
+   if(!t.idxs.length&&op==='=')continue;
+   if(!v.num&&['null','empty','missing','blank','none'].includes(v.text.toLowerCase())&&(op==='='||op==='<>'))op=op==='='?'IS NULL':'IS NOT NULL';
+   let not=false;{const ng=T.slice(Math.max(0,i-4),i).filter(x=>['exclude','excluding','except','without','not',"don't"].includes(x.low));if(ng.length){ng.forEach(x=>x.used=true);const FL={'=':'<>','<>':'=','>':'<=','<':'>=','>=':'<','<=':'>'};if(FL[op])op=FL[op];else if(['START','END','LIKE'].includes(op))not=true}}
+   for(let k=0;k<m.len;k++)T[i+k].used=true;vv.toks.forEach(x=>x.used=true);if(t.r)t.idxs.forEach(j=>T[j].used=true);
+   add({op,not,v:v.text,...fromR(t.r,t.idxs.map(j=>T[j].raw).join(' ')||'value',main.name)});i=vv.end-1}}
+ let aggs=[],cols=[],gb=[],ob=null,lim='';
+ const DIRW={desc:'DESC',descending:'DESC',highest:'DESC',largest:'DESC',biggest:'DESC',asc:'ASC',ascending:'ASC',lowest:'ASC',smallest:'ASC'};
+ const aggRef=(f,r)=>({f,ref:r?refOf(r):null});
+ T.forEach((w,i)=>{if(w.used||w.q)return;const l=w.low,n=T[i+1];
+  if(['top','first','limit'].includes(l)&&n&&/^\d+$/.test(n.low)){lim=n.low;w.used=n.used=true;const r=after(T,i+2,main,I);if(r&&!ob)ob={...refOf(r),dir:'DESC'}}
+  else if(l==='count'||(l==='how'&&n?.low==='many')||(l==='number'&&n?.low==='of')){aggs.push({f:'COUNT',ref:null});w.used=true;if(l!=='count'){n.used=true;if(T[i+2]?.low==='of'&&l==='number')T[i+2].used=true}}
+  else if(AGG[l]){w.used=true;aggs.push(aggRef(AGG[l],after(T,i+1,main,I)))}
+  else if(l==='per'||l==='each'||(l==='group'&&/^(them|it|results|by)$/.test(n?.low||''))||(l==='by'&&aggs.length)){w.used=true;let j=i+1;while(T[j]&&/^(them|it|results)$/.test(T[j].low)){T[j].used=true;j++}const r=after(T,j,main,I);if(r)gb.push(refOf(r))}
+  else if(['sort','order','sorted','ordered','rank','arrange'].includes(l)){w.used=true;const win=T.slice(i+1,i+8),di=win.findIndex(x=>DIRW[x.low]),dir=di>=0?DIRW[win[di].low]:'ASC';win.forEach(x=>{if(DIRW[x.low]){x.used=true;x.dir=true}});
+   let j=i+1;while(T[j]&&(T[j].low==='by'||T[j].dir)){T[j].used=true;j++}const aw=T[j];
+   if(aw&&!aw.used&&(AGG[aw.low]||aw.low==='count')){const f=aw.low==='count'?'COUNT':AGG[aw.low];aw.used=true;const r=f==='COUNT'?null:after(T,j+1,main,I);let a=aggs.find(x=>x.f===f&&(!r||x.ref?.column===r.c.name));if(!a){a=aggRef(f,r);aggs.push(a)}ob={alias:aggAlias(a),dir}}
+   else{const r=after(T,j,main,I);if(r)ob={...refOf(r),dir}}}
+  else if(DIRW[l]&&!['asc','desc','ascending','descending'].includes(l)&&!ob){const r=after(T,i+1,main,I);if(r){w.used=true;ob={...refOf(r),dir:DIRW[l]};T.slice(i+1,i+5).forEach(x=>{if(!x.used&&x.low==='first')x.used=true})}}
+  else if(l==='only'||l==='just'){w.used=true;const grp=[];let cur=[];for(let j=i+1;j<T.length;j++){const x=T[j];if(x.used||['of','from','for','where','in','sorted','sort','order'].includes(x.low))break;if(x.low==='and'){grp.push(cur);cur=[];x.used=true}else cur.push(j)}grp.push(cur);grp.forEach(g=>{const r=g.length&&resolveCol(g.flatMap(j=>T[j].low.split('_')),main,I);if(r){cols.push(refOf(r));g.forEach(j=>T[j].used=true)}})}});
+ if(gb.length&&!aggs.length){aggs.push({f:'COUNT',ref:null});notes.push('Grouping needs a calculation, so I counted the rows in each group. Change it below if you want something else.')}
+ const VAG={recent:'Which date column, and how far back counts as "recent" (for example the last 30 days)?','high-value':'What amount or measure makes something "high-value" (give a threshold)?','top-performing':'Performing by which measure (revenue, count, rating…) and how many results do you want?',similar:'Similar by which column, and how close (starts with, contains, spelling)?',previous:'Previous compared to which period and which date column?',best:'Best by which measure?',popular:'Popular by which measure, and above what level?'};
+ T.forEach(w=>{if(!w.used&&!w.q&&VAG[w.low])notes.push(`Needs clarification — "${w.raw}": ${VAG[w.low]}`)});
+ const ign=T.filter(w=>!w.used&&!w.q&&!STOP.has(w.low)&&!BND.has(w.low)).map(w=>w.raw);if(ign.length)notes.push(`Words I did not use: ${ign.join(', ')}.`);
+ return{sid:schema().id,text,table:main.name,filters:F,aggs,cols,distinct,group:gb,order:ob,limit:lim,case:cs,followUp,notes}}
+const MFULL=['january','february','march','april','may','june','july','august','september','october','november','december'];
+const mIdx=w=>MFULL.findIndex(f=>w===f||w===f.slice(0,3)||(w==='sept'&&f==='september'));
+const iso=(y,m,d)=>new Date(Date.UTC(y,m,d)).toISOString().slice(0,10);
+const dayP=p=>{if(p.y!=null){const d=p.last?new Date(Date.UTC(p.y,p.mo+1,0)).getUTCDate():p.d;p.s=iso(p.y,p.mo,d);p.e=iso(p.y,p.mo,d+1)}return p};
+function parsePer(T,j){const a=T[j];if(!a||a.q)return null;
+ if((a.low==='last'||a.low==='first')&&T[j+1]?.low==='day'&&T[j+2]?.low==='of'){const m=parsePer(T,j+3);return m&&m.unit==='m'?dayP({n:m.n+3,y:m.y,mo:m.mo,unit:'d',last:a.low==='last',d:1}):null}
+ let m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(a.low);if(m){const y=+m[1],mo=+m[2]-1,d=+m[3];return{n:1,y,mo,s:iso(y,mo,d),e:iso(y,mo,d+1),unit:'d'}}
+ const mi=mIdx(a.low);if(mi>=0){const b=T[j+1],c=T[j+2];
+  if(b&&/^\d{1,2}$/.test(b.low)&&+b.low>=1&&+b.low<=31){const yy=c&&/^(19|20)\d\d$/.test(c.low)?+c.low:null;return dayP({n:yy?3:2,y:yy,mo:mi,unit:'d',d:+b.low})}
+  if(b&&/^(19|20)\d\d$/.test(b.low)){const y=+b.low;return{n:2,y,mo:mi,s:iso(y,mi,1),e:iso(y,mi+1,1),unit:'m'}}return{n:1,y:null,mo:mi,unit:'m'}}
+ if(/^(19|20)\d\d$/.test(a.low)){const y=+a.low;return{n:1,y,mo:0,s:iso(y,0,1),e:iso(y+1,0,1),unit:'y'}}return null}
+const fixY=(p,y)=>{p.y=y;if(p.unit==='d')dayP(p);else{p.s=iso(y,p.mo,1);p.e=iso(y,p.mo+1,1)}};
+function parseRange(T,j){const p1=parsePer(T,j);if(!p1)return null;const k=j+p1.n;if(!['and','to','until','through','-','\u2013'].includes(T[k]?.low))return null;const p2=parsePer(T,k+1);if(!p2)return null;const cy=new Date().getFullYear();
+ if(p2.y==null)fixY(p2,p1.y??cy);if(p1.y==null)fixY(p1,p2.y-(p1.mo>p2.mo?1:0));return{n:k+1+p2.n-j,from:p1.s,to:p2.e,yy:p1.unit==='y'&&p2.unit==='y'}}
+function rangeAt(T,i){const w=T[i];if(w.q)return null;
+ if(w.low==='between'||w.low==='from'){const r=parseRange(T,i+1);return r?{n:1+r.n,spec:{t:'x',f:r.from,to:r.to},yy:r.yy}:null}
+ const pre=['in','during','of','since','before','after'].includes(w.low)?w.low:null,p=parsePer(T,pre?i+1:i);if(!p||p.unit==='y'||!(pre||p.n>=2))return null;if(p.y==null)fixY(p,new Date().getFullYear());
+ return{n:(pre?1:0)+p.n,spec:{t:'x',f:pre==='before'?null:pre==='after'?p.e:p.s,to:pre==='since'||pre==='after'?null:pre==='before'?p.s:p.e}}}
+function anc(u,k){const d=state.dialect,s=k<0?'-':'+',a=Math.abs(k),wk=u==='week'?7:1;
+ if(d==='postgres')return u==='day'?(k?`CURRENT_DATE ${s} INTERVAL '${a} day'`:'CURRENT_DATE'):`date_trunc('${u}', CURRENT_DATE)`+(k?` ${s} INTERVAL '${a} ${u}'`:'');
+ if(d==='mysql'){const b={day:'CURDATE()',month:'DATE_SUB(CURDATE(), INTERVAL DAYOFMONTH(CURDATE())-1 DAY)',year:'MAKEDATE(YEAR(CURDATE()),1)',week:'DATE_SUB(CURDATE(), INTERVAL WEEKDAY(CURDATE()) DAY)'}[u];return k?`DATE_ADD(${b}, INTERVAL ${k} ${u.toUpperCase()})`:b}
+ if(d==='sqlserver'){const b={day:'CAST(GETDATE() AS date)',month:'DATEFROMPARTS(YEAR(GETDATE()),MONTH(GETDATE()),1)',year:'DATEFROMPARTS(YEAR(GETDATE()),1,1)',week:'DATEADD(day,1-DATEPART(weekday,GETDATE()),CAST(GETDATE() AS date))'}[u];return k?`DATEADD(${u},${k},${b})`:b}
+ if(d==='sqlite'){const m={day:"'now'",month:"'now','start of month'",year:"'now','start of year'",week:"'now','-6 days','weekday 1'"}[u];return `date(${m}${k?`,'${k*wk} ${u==='week'?'day':u}'`:''})`}
+ if(d==='oracle'){const b={day:'TRUNC(SYSDATE)',month:"TRUNC(SYSDATE,'MM')",year:"TRUNC(SYSDATE,'YYYY')",week:"TRUNC(SYSDATE,'IW')"}[u];return !k?b:u==='month'?`ADD_MONTHS(${b},${k})`:u==='year'?`ADD_MONTHS(${b},${12*k})`:`${b} ${s} ${a*wk}`}
+ const b={day:'CURRENT DATE',month:'(CURRENT DATE - (DAY(CURRENT DATE)-1) DAYS)',year:'(CURRENT DATE - (DAYOFYEAR(CURRENT DATE)-1) DAYS)',week:'(CURRENT DATE - (DAYOFWEEK_ISO(CURRENT DATE)-1) DAYS)'}[u];return k?`${b} ${s} ${a*wk} ${u==='week'?'DAY':u.toUpperCase()}S`:b}
+function dateSQL(c,s){if(s.t==='x')return[s.f&&`${c} >= '${s.f}'`,s.to&&`${c} < '${s.to}'`].filter(Boolean).join(' AND ');if(s.t==='r')return `${c} >= ${anc('day',-s.n*({day:1,week:7,month:30,year:365}[s.u]))}`;if(s.t==='p')return `${c} >= ${anc(s.u,s.k)} AND ${c} < ${anc(s.u,s.k+1)}`;const y=s.y;return s.c==='before'?`${c} < '${y}-01-01'`:s.c==='since'?`${c} >= '${y}-01-01'`:s.c==='after'?`${c} >= '${y+1}-01-01'`:`${c} >= '${y}-01-01' AND ${c} < '${y+1}-01-01'`}
+function dateText(s){if(s.t==='x'){const last=s.to?new Date(Date.parse(s.to)-864e5).toISOString().slice(0,10):'';return s.f&&s.to?`from ${s.f} to ${last} (inclusive)`:s.f?`on or after ${s.f}`:`before ${s.to}`}if(s.t==='r')return `within the last ${s.n} ${s.u}(s) (month ≈ 30 days, year ≈ 365)`;if(s.t==='p')return s.u==='day'?(s.k?'yesterday':'today'):`in the ${s.k<0?'previous':s.k>0?'next':'current'} ${s.u}`;return {before:'before',since:'from',after:'after'}[s.c]?`${{before:'before',since:'from',after:'after'}[s.c]} ${s.y}${s.c==='after'?' (from '+(s.y+1)+')':''}`:`during ${s.y}`}
+const lk=(v,m)=>{const base=v.toLowerCase().replace(/'/g,"''"),e=base.replace(/[!%_]/g,'!$&');return `'${m==='END'||m==='LIKE'?'%':''}${e}${m==='START'||m==='LIKE'?'%':''}'${e!==base?" ESCAPE '!'":''}`};
+function fSQL(f,a){const c=`${a}.${f.column}`;if(f.kind==='date')return dateSQL(c,f.spec);const k=colKind(f.table,f.column),V=x=>{const n=mk([{raw:String(x).trim()}]);return n.num||(k==='num'&&/^-?\d+(\.\d+)?$/.test(String(x).trim()))?n.text:"'"+String(x).replace(/'/g,"''")+"'"};
+ if(f.op==='IS NULL'||f.op==='IS NOT NULL')return `${c} ${f.op}`;if(f.op==='BETWEEN'){const[p,q]=f.v.split(/\s+and\s+/i);return `${c} BETWEEN ${V(p||'')} AND ${V(q||'')}`}
+ if(['START','END','LIKE'].includes(f.op))return `LOWER(${c}) ${f.not?'NOT ':''}LIKE ${lk(f.v,f.op)}`;
+ if((f.op==='='||f.op==='<>')&&k==='text'&&!mk([{raw:f.v}]).num)return `LOWER(${c}) ${f.op} '${f.v.toLowerCase().replace(/'/g,"''")}'`;return `${c} ${f.op} ${V(f.v)}`}
+const litOf=t=>{const x=t.map(w=>w.raw).join(' ');return{text:x,num:t.length===1&&!t[0].q&&/^-?\d+(\.\d+)?$/.test(x)}};
+function parseCase(T,i,main,I,F){const segs=[];let d='if',cur=[];for(let j=i+1;j<T.length;j++){const w=T[j],l=w.q?'':w.low;if(l==='then'||l==='else'||l==='otherwise'){segs.push({d,t:cur});d=l==='then'?'then':'else';cur=[]}else cur.push(w)}segs.push({d,t:cur});
+ const dc=F.find(f=>f.kind==='date'&&f.column),dcol=dc?{table:dc.table,column:dc.column}:(()=>{const c=main.cols.find(x=>x.kind==='date');return c?{table:main.name,column:c.name}:null})();
+ const condOf=t=>{const mi=t.findIndex(x=>!x.q&&mIdx(x.low)>=0);if(mi>=0&&t.length<=3&&dcol)return{k:'m',mo:mIdx(t[mi].low)};
+  for(let k=0;k<t.length;k++){const m=mop(t,k);if(m){const vv=valAt(t,k+m.len);if(vv.toks.length){const v=mk(vv.toks),tr=term(t,k,main,I,v);if(tr.r)return{k:'f',f:{kind:'cmp',op:m.op,v:v.text,...fromR(tr.r,'',main.name)}}}}}return{k:'?',text:t.map(x=>x.raw).join(' ')}};
+ let exp='cond',c=null,els=null;const whens=[];
+ for(const sg of segs){let t=sg.t;if(sg.d==='else'){if(t[0]?.low==='if'){t=t.slice(1);exp='cond'}else{els=t;continue}}if(!t.length)continue;if(exp==='cond'){c=t;exp='res'}else{whens.push({...condOf(c),r:litOf(t)});exp='cond'}}
+ return whens.length?{alias:'case_result',col:dcol,whens,else:els&&els.length?litOf(els):null}:null}
+const monthSQL=c=>({postgres:`EXTRACT(MONTH FROM ${c})`,oracle:`EXTRACT(MONTH FROM ${c})`,sqlite:`CAST(strftime('%m', ${c}) AS INTEGER)`}[state.dialect]||`MONTH(${c})`);
+function planCase(c,m,warn){const col=c.col?`${m[c.col.table]}.${c.col.column}`:null,lit=r=>r.num?r.text:`'${r.text.replace(/'/g,"''")}'`,parts=[];
+ for(const w of c.whens){if(w.k==='m'&&col)parts.push(`  WHEN ${monthSQL(col)} = ${w.mo+1} THEN ${lit(w.r)}`);else if(w.k==='f'&&w.f.column)parts.push(`  WHEN ${fSQL(w.f,m[w.f.table])} THEN ${lit(w.r)}`);else warn.push(`Couldn't read the CASE condition "${w.text||'?'}", so that rule was skipped.`)}
+ if(!parts.length)return null;return 'CASE\n'+parts.join('\n')+(c.else?`\n  ELSE ${lit(c.else)}`:'')+`\nEND AS ${c.alias}`}
+function caseHTML(p){const c=p.case;if(!c)return '';return `<div class="list-item" style="display:block;margin-top:8px"><div class="why"><b>CASE</b> — label each row in a new column <b>${esc(c.alias)}</b>${c.col?` using <b>${esc(c.col.column)}</b>`:''}</div>${c.whens.map((w,i)=>`<div class="condition" style="grid-template-columns:auto 1.4fr auto 1fr;margin-top:6px"><span class="small muted">IF</span><span class="small">${w.k==='m'?'month is <b>'+MFULL[w.mo]+'</b>':w.k==='f'?explainF(w.f):'<span class="warn">unreadable: '+esc(w.text)+'</span>'}</span><span class="small muted">THEN</span><input data-ci="${i}" data-f="cr" value="${esc(w.r.text)}"></div>`).join('')}${c.else?`<div class="condition" style="grid-template-columns:auto 1fr;margin-top:6px"><span class="small muted">ELSE</span><input data-f="ce" value="${esc(c.else.text)}"></div>`:''}<button class="danger" data-act="rmx" data-x="case" style="margin-top:8px">remove CASE</button></div>`}
+const aggAlias=a=>a.f==='COUNT'||!a.ref?'record_count':`${a.f.toLowerCase()}_${a.ref.column}`;
+function limitClause(n,hasOrder){const d=state.dialect;if(d==='sqlserver')return(hasOrder?'':'\nORDER BY (SELECT NULL)')+`\nOFFSET 0 ROWS FETCH NEXT ${n} ROWS ONLY`;if(d==='oracle'||d==='db2')return `\nFETCH FIRST ${n} ROWS ONLY`;return `\nLIMIT ${n}`}
+function planSQL(p){const warn=[],rels=schema().relations||[],m={[p.table]:'t'};let n=0;const need=t=>{if(t&&!m[t])m[t]='j'+(++n)};
+ p.filters.filter(f=>f.column).forEach(f=>need(f.table));p.group.forEach(g=>need(g.table));p.cols.forEach(c=>need(c.table));p.aggs.forEach(a=>a.ref&&need(a.ref.table));if(p.order&&p.order.column)need(p.order.table);if(p.case){need(p.case.col?.table);p.case.whens.forEach(w=>w.f&&need(w.f.table))}
+ const Q=r=>`${m[r.table]}.${r.column}`;let sel=p.aggs.length?[...p.group.map(Q),...p.aggs.map(a=>a.f==='COUNT'||!a.ref?`COUNT(*) AS ${aggAlias(a)}`:`${a.f}(${Q(a.ref)}) AS ${aggAlias(a)}`)]:p.cols.length?p.cols.map(Q):[];
+ const cx=p.case?planCase(p.case,m,warn):null;if(!sel.length)sel=[Object.keys(m).length>1||cx?'t.*':'*'];if(cx)sel.push(cx.replace(/\n/g,'\n       '));
+ let sql=`SELECT ${p.distinct?'DISTINCT ':''}${sel.join(',\n       ')}\nFROM ${quote(p.table)} t`;
+ for(const t in m){if(t===p.table)continue;const r=rels.find(r=>(r[0]===p.table&&r[2]===t)||(r[2]===p.table&&r[0]===t));if(!r){warn.push(`No relationship found between ${p.table} and ${t}, so that JOIN was skipped.`);continue}const mine=r[0]===p.table;sql+=`\nJOIN ${quote(t)} ${m[t]} ON t.${mine?r[1]:r[3]} = ${m[t]}.${mine?r[3]:r[1]}`}
+ const w=[];p.filters.forEach((f,i)=>f.column?w.push(fSQL(f,m[f.table])):warn.push(`Condition ${i+1} has no column and was skipped.`));
+ if(w.length)sql+='\nWHERE '+w.join('\n  AND ');if(p.aggs.length&&p.group.length)sql+='\nGROUP BY '+p.group.map(Q).join(', ');if(p.order)sql+=`\nORDER BY ${p.order.alias||Q(p.order)} ${p.order.dir}`;
+ if(p.limit)sql+=limitClause(+p.limit,!!p.order);return{sql:sql+';',warn}}
+/* ---- plan UI ---- */
+const PO=[['=','is equal to'],['<>','is not'],['>','is greater than'],['<','is less than'],['>=','is at least'],['<=','is at most'],['START','starts with'],['END','ends with'],['LIKE','contains'],['IS NULL','is empty (NULL)'],['IS NOT NULL','has a value'],['BETWEEN','is between (A AND B)']];
+function colOptsList(p){const I=idx(),m=I.find(t=>t.name===p.table);return m?[m,...related(m,I)].flatMap(t=>t.cols.map(c=>t.name+'.'+c.name)):[]}
+function explainF(f){const c=`<b>${esc(f.column)}</b>`+(f.table!==state.plan.table?` <span class="muted">(${esc(f.table)})</span>`:'');if(f.kind==='date')return `${c} falls ${dateText(f.spec)}`;const v=`<b>${esc(f.v)}</b>`;return{'=':`${c} equals ${v} (upper/lower case ignored for text)`,'<>':`${c} is not ${v}`,'>':`${c} is greater than ${v}`,'<':`${c} is less than ${v}`,'>=':`${c} is at least ${v}`,'<=':`${c} is at most ${v}`,START:`${c} starts with ${v}`,END:`${c} ends with ${v}`,LIKE:`${c} contains ${v}`,'IS NULL':`${c} is empty (NULL)`,'IS NOT NULL':`${c} has a value`,BETWEEN:`${c} is between ${v}`}[f.op]}
+function planHTML(){const p=state.plan;if(!p)return '<div class="card"><div class="empty">Nothing could be read from that sentence. Try naming a table, e.g. “show customers …”.</div></div>';const I=idx(),co=colOptsList(p);
+ const chips=[`<span class="chip tk">table · ${esc(p.table)}</span>`,...[...new Set([...p.filters.filter(f=>f.column).map(f=>f.table+'.'+f.column),...p.group.map(g=>g.table+'.'+g.column),...p.aggs.filter(a=>a.ref).map(a=>a.ref.table+'.'+a.ref.column),...p.cols.map(c=>c.table+'.'+c.column),...(p.order&&p.order.column?[p.order.table+'.'+p.order.column]:[])])].map(x=>`<span class="chip cc">column · ${esc(x)}</span>`)].join('');
+ const row=(f,i)=>`<div class="list-item" style="display:block;margin-bottom:8px"><div class="why">${f.column?explainF(f):'<span class="warn">⚠ Needs a column</span>'}</div>${f.note?`<div class="warn">${esc(f.note)}</div>`:''}<div class="condition" style="grid-template-columns:1.4fr 1.1fr 1fr auto;margin-top:6px"><select data-i="${i}" data-f="col"><option value="">— choose column —</option>${co.map(v=>`<option value="${esc(v)}" ${v===f.table+'.'+f.column?'selected':''}>${esc(v)}</option>`).join('')}</select>${f.kind==='date'?`<span class="muted small">${esc(dateText(f.spec))}</span><span></span>`:`<select data-i="${i}" data-f="op">${PO.map(([v,l])=>`<option value="${v}" ${v===f.op?'selected':''}>${l}</option>`).join('')}</select><input data-i="${i}" data-f="v" value="${esc(f.v)}" ${/NULL/.test(f.op)?'disabled':''} placeholder="value">`}<button class="danger" data-act="rmf" data-i="${i}">×</button></div></div>`;
+ const ex=[];if(p.aggs.length)ex.push(['agg',`Calculate ${p.aggs.map(a=>`<b>${a.f}</b>${a.ref?' of '+esc(a.ref.column):' of rows'}`).join(', ')}`]);p.cols.length&&ex.push(['cols',`Show only <b>${p.cols.map(c=>esc(c.column)).join(', ')}</b>`]);p.distinct&&ex.push(['distinct','Remove duplicate rows']);p.group.length&&ex.push(['group',`Group by <b>${p.group.map(g=>esc(g.column)).join(', ')}</b>`]);p.order&&ex.push(['order',`Sort by <b>${esc(p.order.column||p.order.alias)}</b> ${p.order.dir}`]);p.limit&&ex.push(['limit',`Return only the first <b>${esc(p.limit)}</b> rows`]);
+ return `<div class="card"><h3>What I understood — check it before generating SQL</h3><div class="chips">${chips}</div><div class="field" style="margin-top:12px"><label>Main table (change it if I guessed wrong)</label><select data-f="table">${options(I.map(t=>t.name),p.table)}</select></div>
+ ${p.filters.map(row).join('')||'<div class="empty" style="margin-bottom:8px">No conditions found — every row will be returned.</div>'}<button data-act="addf">+ Add condition</button>
+ ${ex.map(([k,t])=>`<div class="list-item" style="margin-top:8px"><span class="why" style="margin:0">${t}</span><button class="danger" data-act="rmx" data-x="${k}">remove</button></div>`).join('')}${caseHTML(p)}${p.notes.map(n=>`<div class="notice" style="margin-top:10px">${esc(n)}</div>`).join('')}
+ <div class="toolbar" style="margin-top:14px"><button class="primary" data-act="gen">Looks right — generate SQL</button></div><div id="planWarn" class="warn"></div></div>`}
+function refreshPlan(){const b=$('#planBox');if(b)b.innerHTML=planHTML()}
+function nlTab(){const I=idx();if(state.plan&&state.plan.sid!==schema()?.id)state.plan=null;const has=I.some(t=>/employee/i.test(t.name)),exs=has?['find employees names starts with I','show employees earning above 50000','find employees hired last month','show employees whose department is HR','find employees with no manager','orders between june 5 to last day of august 2025 if june then summer start then july then peak season else august wrap-up','employees if salary above 80000 then senior then salary above 50000 then mid else junior']:I.slice(0,3).map(t=>`show ${t.name}`);
+ return `<div class="card"><h3>Natural language SQL</h3><div class="notice">The interpreter reads the <b>active schema</b> (${I.length} table${I.length===1?'':'s'}) — table and column names, types and relationships — and tolerates abbreviations, typos and alternative wording. Type <span class="kbd">'</span> for table/column suggestions or <span class="kbd">:</span> for schema-aware suggestions. Nothing leaves your browser.</div><div class="field"><label>Describe what you need</label><textarea id="instruction" style="min-height:80px" placeholder="e.g. ${esc(exs[0]||'show rows')}">${esc(state.nlText||'')}</textarea></div><div class="chips">${exs.map(x=>`<span class="chip ex nl-ex">${esc(x)}</span>`).join('')}</div><div class="toolbar" style="margin-top:12px"><button class="primary" id="nlGo">Interpret</button></div></div><div id="planBox">${state.plan?planHTML():''}</div><div class="card"><h3>Generated SQL</h3><pre class="code" id="sqlPreview">${esc(state.sql||'-- Interpret an instruction, review it, then generate SQL.')}</pre></div>`}
+function mergePlan(a,b){const flip=a.order&&!b.order&&/\b(ascending|descending|asc|desc)\b/i.test(b.text);return{...a,filters:[...a.filters,...b.filters],aggs:[...a.aggs,...b.aggs.filter(x=>!a.aggs.some(y=>y.f===x.f&&y.ref?.column===x.ref?.column))],cols:b.cols.length?b.cols:a.cols,group:[...a.group,...b.group],order:b.order||(flip?{...a.order,dir:/desc/i.test(b.text)?'DESC':'ASC'}:a.order),limit:b.limit||a.limit,distinct:a.distinct||b.distinct,case:b.case||a.case,notes:b.notes.filter(n=>!/table/.test(n)),text:a.text+' | '+b.text,followUp:false}}
+function nlBind(){const ta=$('#instruction'),r=$('#planBox');if(!ta||!r)return;attachTA(ta);
+ $('#nlGo').onclick=()=>{const tx=ta.value.trim(),prev=state.plan;let p=tx?interpret(tx,prev&&prev.table):null;if(p&&prev&&p.sid===prev.sid&&(p.table===prev.table||p.followUp)&&(p.followUp||/^(actually|also|only|and|add|now|then|make it|change|instead)\b/i.test(tx)))p=mergePlan(prev,p);state.nlText=ta.value;state.plan=p;refreshPlan()};$$('.nl-ex').forEach(c=>c.onclick=()=>{ta.value=c.textContent;ta.focus()});
+ r.oninput=e=>{const t=e.target,f=state.plan?.filters[t.dataset.i];if(f&&t.dataset.f==='v')f.v=t.value;const cc=state.plan?.case;if(cc&&t.dataset.f==='cr'){const q=cc.whens[t.dataset.ci].r;q.text=t.value;q.num=/^-?\d+(\.\d+)?$/.test(t.value)}else if(cc&&t.dataset.f==='ce'){cc.else.text=t.value;cc.else.num=/^-?\d+(\.\d+)?$/.test(t.value)}};
+ r.onchange=e=>{const t=e.target,p=state.plan,f=p.filters[t.dataset.i];if(t.dataset.f==='table'){p.table=t.value;const ok=colOptsList(p);p.filters.forEach(x=>{if(x.column&&!ok.includes(x.table+'.'+x.column)){x.column='';x.table='';x.note='That column is not in the new table — choose another.'}})}else if(t.dataset.f==='col'){const[tb,...c]=t.value.split('.');f.table=t.value?tb:'';f.column=t.value?c.join('.'):'';f.note=''}else if(t.dataset.f==='op')f.op=t.value;else return;refreshPlan()};
+ r.onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;const p=state.plan,a=b.dataset.act;if(a==='rmf')p.filters.splice(+b.dataset.i,1);else if(a==='addf')p.filters.push({kind:'cmp',table:'',column:'',op:'=',v:'',note:'Choose a column for this condition.'});else if(a==='rmx'){const x=b.dataset.x;if(x==='group')p.group=[];else if(x==='order')p.order=null;else if(x==='limit')p.limit='';else if(x==='case')p.case=null;else if(x==='cols')p.cols=[];else if(x==='distinct')p.distinct=false;else p.aggs=[]}
+  else if(a==='gen'){const o=planSQL(p);state.sql=o.sql;remember();$('#sqlPreview').textContent=o.sql;$('#planWarn').textContent=o.warn.join(' ');return}refreshPlan()}}
+/* ---- type-ahead ---- */
+const TA={el:null,items:[],sel:0,from:0,to:0,box:null};
+function taCalc(el){const pos=el.selectionStart,txt=el.value.slice(0,pos),m=txt.match(/(?:^|\s)'([\w.]*)$/)||txt.match(/:([\w.]*)$/);if(!m)return null;const ch=m[0].trim()[0],q=m[1].toLowerCase(),I=idx(),from=pos-q.length-1;let items=[];
+ if(ch==="'")I.forEach(t=>{items.push({l:t.name,k:'table',h:t.cols.length+' columns'});t.cols.forEach(c=>items.push({l:c.name,k:'column',h:t.name+' · '+c.type}))});
+ else{const bf=txt.slice(0,from).match(/(\w+)$/),t=bf&&I.find(x=>x.name.toLowerCase()===bf[1].toLowerCase());items=t?t.cols.map(c=>({l:c.name,k:'column',h:t.name+' · '+c.type})):I.flatMap(t=>t.cols.map(c=>({l:t.name+'.'+c.name,k:'column',h:c.type})))}
+ items=items.filter(x=>x.l.toLowerCase().includes(q)).sort((a,b)=>(b.l.toLowerCase().startsWith(q)-a.l.toLowerCase().startsWith(q))).slice(0,9);return{items,from,to:pos}}
+function taShow(el){const r=taCalc(el);if(!r||!r.items.length)return taHide();Object.assign(TA,r,{el,sel:0});if(!TA.box){TA.box=document.createElement('div');TA.box.className='ta';document.body.appendChild(TA.box)}const b=el.getBoundingClientRect();TA.box.style.left=b.left+'px';TA.box.style.top=(b.bottom+4)+'px';taDraw()}
+function taDraw(){TA.box.innerHTML=TA.items.map((x,i)=>`<div class="${i===TA.sel?'on':''}" data-i="${i}"><span class="${x.k==='table'?'tk':'cc'}">${esc(x.l)}</span><i>${esc(x.k)} · ${esc(x.h)}</i></div>`).join('');TA.box.querySelectorAll('div').forEach(d=>d.onmousedown=e=>{e.preventDefault();TA.sel=+d.dataset.i;taPick()})}
+function taHide(){if(TA.box){TA.box.remove();TA.box=null}TA.items=[]}
+function taPick(){const el=TA.el,x=TA.items[TA.sel];if(!x)return;el.value=el.value.slice(0,TA.from)+x.l+' '+el.value.slice(TA.to);el.selectionStart=el.selectionEnd=TA.from+x.l.length+1;taHide();el.focus()}
+function attachTA(el){el.addEventListener('input',()=>taShow(el));el.addEventListener('click',()=>taShow(el));el.addEventListener('blur',()=>setTimeout(taHide,120));
+ el.addEventListener('keydown',e=>{if(!TA.box)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();TA.sel=(TA.sel+(e.key==='ArrowDown'?1:-1)+TA.items.length)%TA.items.length;taDraw()}else if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();taPick()}else if(e.key==='Escape'){e.preventDefault();taHide()}})}
+function workspacePage(){const T=[['natural','Natural language'],['visual','Visual builder'],['editor','SQL editor'],['procedure','Procedure draft']];if(!T.some(t=>t[0]===state.tab))state.tab='natural';return `<div class="tabs">${T.map(([k,l])=>`<button data-tab="${k}" class="${state.tab===k?'active':''}">${l}</button>`).join('')}</div><div id="tabContent">${tabContent()}</div>`}
+/* ---- Query Builder ---- */
+const JT=['INNER JOIN','LEFT JOIN','RIGHT JOIN','FULL OUTER JOIN','CROSS JOIN'],pget=(o,p)=>p?p.split('.').reduce((a,k)=>a[k],o):o;
+function advEnsure(){const s=schema();if(!state.adv||state.adv.sid!==s?.id){const I=idx();state.adv={sid:s?.id,table:I.find(t=>t.name===state.query.table)?.name||I[0]?.name||'',joins:[],sel:[],where:[],cases:[]}}return state.adv}
+const advTabs=a=>[{n:a.table,al:'t'},...a.joins.map((j,i)=>({n:j.table,al:'j'+(i+1)}))];
+const advCols=(a,tabs)=>{const I=idx();return(tabs||advTabs(a)).flatMap(x=>(I.find(t=>t.name===x.n)?.cols||[]).map(c=>({q:x.al+'.'+c.name,l:x.n+'.'+c.name})))};
+const optsOf=(cs,sel)=>cs.map(c=>`<option value="${esc(c.q)}" ${c.q===sel?'selected':''}>${esc(c.l)}</option>`).join('');
+const blankWhen=a=>({col:advCols(a)[0]?.q||'',op:'=',val:'',then:{v:"''"}});
+function autoKeys(a,i){const j=a.joins[i],prev=advTabs(a).slice(0,i+1),I=idx(),rel=schema().relations||[];for(const p of prev){const r=rel.find(r=>(r[0]===p.n&&r[2]===j.table)||(r[2]===p.n&&r[0]===j.table));if(r){const pm=r[0]===p.n;j.left=p.al+'.'+(pm?r[1]:r[3]);j.right='j'+(i+1)+'.'+(pm?r[3]:r[1]);return}}j.left=advCols(a,prev)[0]?.q||'';j.right=advCols(a,[{n:j.table,al:'j'+(i+1)}])[0]?.q||''}
+function advFix(a){const ok=new Set(advCols(a).map(c=>c.q)),d=[...ok][0]||'';a.sel=a.sel.filter(q=>ok.has(q));a.where.forEach(w=>{if(!ok.has(w.col))w.col=d});const walk=n=>{if(n.whens){n.whens.forEach(w=>{if(!ok.has(w.col))w.col=d;walk(w.then)});walk(n.else)}};a.cases.forEach(c=>walk(c.node));a.joins.forEach((j,i)=>{if(!ok.has(j.left)||!j.right.startsWith('j'+(i+1)+'.'))autoKeys(a,i)})}
+function nodeHTML(n,p,co,nested){if(!n.whens)return `<span class="case-leaf"><input data-p="${p}" data-f="v" value="${esc(n.v)}" placeholder="'High', 1, NULL or a column"><button class="small" data-act="nest" data-p="${p}">⤷ nest CASE</button></span>`;
+ return `<div class="case-box">${n.whens.map((w,i)=>{const q=`${p}.whens.${i}`;return `<div class="condition" style="grid-template-columns:auto 1.2fr 1.2fr 1fr auto"><b class="small">WHEN</b><select data-p="${q}" data-f="col">${co(w.col)}</select>${operatorSelect('',w.op).replace('<select ',`<select data-p="${q}" data-f="op" `)}<input data-p="${q}" data-f="val" value="${esc(w.val)}" placeholder="value"><button class="danger" data-act="rmwhen" data-p="${p}" data-i="${i}">×</button></div><div class="case-then"><span class="small muted">THEN</span>${nodeHTML(w.then,q+'.then',co,true)}</div>`}).join('')}<button class="small" data-act="addwhen" data-p="${p}">+ WHEN</button><div class="case-then"><span class="small muted">ELSE</span>${nodeHTML(n.else,p+'.else',co,true)}</div>${nested?`<button class="small" data-act="unnest" data-p="${p}">use a plain value instead</button>`:''}</div>`}
+function advancedPage(){const a=advEnsure(),I=idx(),tn=I.map(t=>t.name),C=advCols(a),co=s=>optsOf(C,s);if(!I.length)return '<div class="card"><div class="empty">Import or create a schema first.</div></div>';
+ const joinRow=(j,i)=>`<div class="condition" style="grid-template-columns:1fr 1.1fr 1.3fr 1.3fr auto"><select data-p="joins.${i}" data-f="type">${(state.dialect==='mysql'?JT.filter(x=>!/FULL/.test(x)):JT).map(x=>`<option ${x===j.type?'selected':''}>${x}</option>`).join('')}</select><select data-p="joins.${i}" data-f="table">${options(tn,j.table)}</select><select data-p="joins.${i}" data-f="left" ${j.type==='CROSS JOIN'?'disabled':''}>${optsOf(advCols(a,advTabs(a).slice(0,i+1)),j.left)}</select><select data-p="joins.${i}" data-f="right" ${j.type==='CROSS JOIN'?'disabled':''}>${optsOf(advCols(a,[{n:j.table,al:'j'+(i+1)}]),j.right)}</select><button class="danger" data-act="rmjoin" data-i="${i}">×</button></div>`;
+ return `<div id="advRoot"><div class="card"><h3>1 · Tables and JOINs</h3><div class="field"><label>Base table (alias t)</label><select data-p="" data-f="table">${options(tn,a.table)}</select></div>${a.joins.map(joinRow).join('')}<button data-act="addjoin">+ Add JOIN</button><div class="field-hint">Each JOIN is aliased j1, j2… Keys are suggested from the schema's relationships; change them if needed.</div></div>
+ <div class="card"><h3>2 · Columns to return</h3><div class="chips">${C.map(c=>`<label class="chip"><input type="checkbox" data-act="selcol" value="${esc(c.q)}" ${a.sel.includes(c.q)?'checked':''}>${esc(c.l)}</label>`).join('')}</div><div class="field-hint">Leave empty to return all columns (*).</div></div>
+ <div class="card"><h3>3 · Conditions (WHERE, all must match)</h3>${a.where.map((w,i)=>`<div class="condition"><select data-p="where.${i}" data-f="col">${co(w.col)}</select>${operatorSelect('',w.op).replace('<select ',`<select data-p="where.${i}" data-f="op" `)}<input data-p="where.${i}" data-f="val" value="${esc(w.val)}" placeholder="Value / list / low AND high"><button class="danger" data-act="rmw" data-i="${i}">×</button></div>`).join('')}<button data-act="addw">+ Add condition</button></div>
+ <div class="card"><h3>4 · CASE expressions (nestable)</h3><div class="operator-help">Rules are checked top to bottom; the first match wins. Use <b>⤷ nest CASE</b> on any THEN / ELSE to put another CASE inside it.</div>${a.cases.map((c,i)=>`<div class="list-item" style="display:block;margin-bottom:10px"><div class="row" style="margin-bottom:8px"><div class="field" style="margin:0"><label>Output alias</label><input data-p="cases.${i}" data-f="alias" value="${esc(c.alias)}"></div><button class="danger" data-act="rmcase" data-i="${i}" style="flex:0">Remove CASE</button></div>${nodeHTML(c.node,`cases.${i}.node`,co,false)}</div>`).join('')}<button data-act="addcase">+ Add CASE expression</button></div>
+ <div class="card"><h3>Generated SQL</h3><pre class="code" id="advSQL"></pre><div class="toolbar" style="margin-top:10px"><button data-act="copy">Copy SQL</button><button data-act="save">Save to history</button><button data-act="editor">Open in SQL editor</button><button class="danger" data-act="reset">Reset builder</button></div></div></div>`}
+function caseSQL(n,ind){if(!n.whens)return(n.v||'').trim()||'NULL';const p=' '.repeat(ind);return 'CASE\n'+n.whens.map(w=>`${p}  WHEN ${caseCondition(w.col,w.op,w.val)} THEN ${caseSQL(w.then,ind+4)}`).join('\n')+`\n${p}  ELSE ${caseSQL(n.else,ind+4)}\n${p}END`}
+function advSQL(){const a=advEnsure(),box=$('#advSQL');try{if(state.dialect==='mysql'&&a.joins.some(j=>/FULL/.test(j.type)))throw new Error('MySQL does not support FULL OUTER JOIN. Use a LEFT JOIN combined with a RIGHT JOIN through UNION instead.');const sel=[...a.sel,...a.cases.map(c=>`${caseSQL(c.node,2)} AS ${c.alias||'case_result'}`)];let sql=`SELECT ${sel.join(',\n       ')||'*'}\nFROM ${quote(a.table)} t`;a.joins.forEach((j,i)=>{sql+=`\n${j.type} ${quote(j.table)} j${i+1}`+(j.type==='CROSS JOIN'?'':` ON ${j.left} = ${j.right}`)});if(a.where.length)sql+='\nWHERE '+a.where.map(w=>caseCondition(w.col,w.op,w.val)).join('\n  AND ');state.sql=sql+';';if(box)box.textContent=state.sql;updateInspector()}catch(e){if(box)box.textContent='-- '+e.message}}
+function advBind(){const r=$('#advRoot');if(!r)return;const a=advEnsure(),full=()=>{advFix(a);const y=$('.main').scrollTop;renderPage();$('.main').scrollTop=y},set=t=>{pget(a,t.dataset.p)[t.dataset.f]=t.value};advSQL();
+ r.addEventListener('input',e=>{const t=e.target;if(t.dataset.f&&!t.matches('select')){set(t);advSQL()}});
+ r.addEventListener('change',e=>{const t=e.target;if(t.dataset.act==='selcol'){a.sel=t.checked?[...a.sel,t.value]:a.sel.filter(x=>x!==t.value);advSQL();return}if(!t.dataset.f)return;set(t);if(t.dataset.p===''&&t.dataset.f==='table'){Object.assign(a,{joins:[],sel:[],where:[],cases:[]});full()}else if(t.dataset.f==='table'){autoKeys(a,+t.dataset.p.split('.')[1]);full()}else if(t.dataset.f==='type')full();else advSQL()});
+ r.addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;const x=b.dataset.act,i=+b.dataset.i;
+  if(x==='copy')return copy(state.sql);if(x==='save'){remember();return}if(x==='editor'){state.tab='editor';return setPage('workspace')}
+  if(x==='addjoin'){const have=advTabs(a).map(t=>t.n),I=idx(),cur=I.find(t=>t.name===a.table),rel=related(cur,I).find(t=>!have.includes(t.name))||I.find(t=>!have.includes(t.name))||I[0];a.joins.push({type:'INNER JOIN',table:rel.name,left:'',right:''});autoKeys(a,a.joins.length-1)}
+  else if(x==='rmjoin')a.joins.splice(i,1);else if(x==='addw')a.where.push({col:advCols(a)[0]?.q||'',op:'=',val:''});else if(x==='rmw')a.where.splice(i,1);
+  else if(x==='addcase')a.cases.push({alias:'case_result',node:{whens:[blankWhen(a)],else:{v:'NULL'}}});else if(x==='rmcase')a.cases.splice(i,1);
+  else if(x==='addwhen')pget(a,b.dataset.p).whens.push(blankWhen(a));else if(x==='rmwhen'){const n=pget(a,b.dataset.p);if(n.whens.length>1)n.whens.splice(i,1)}
+  else if(x==='nest'){const n=pget(a,b.dataset.p);delete n.v;n.whens=[blankWhen(a)];n.else={v:'NULL'}}else if(x==='unnest'){const n=pget(a,b.dataset.p);delete n.whens;delete n.else;n.v="''"}
+  else if(x==='reset')state.adv=null;full()})}
+
+/* ===== SQL Handbook ===== */
+const HB=`#Aggregate
+COUNT | COUNT(*), COUNT(col), COUNT(DISTINCT col) | Counts rows, or non-NULL / distinct values
+SUM | SUM(col) | Total of numeric values (NULLs ignored)
+AVG | AVG(col) | Average of numeric values
+MIN | MIN(col) | Smallest value; also works on text and dates
+MAX | MAX(col) | Largest value; also works on text and dates
+STRING_AGG | STRING_AGG(col, ', ') | Joins the values of a group into one string | psl
+GROUP_CONCAT | GROUP_CONCAT(col SEPARATOR ', ') | Joins the values of a group (SQLite: GROUP_CONCAT(col, ', ')) | ml
+LISTAGG | LISTAGG(col, ', ') WITHIN GROUP (ORDER BY col) | Joins the values of a group | od
+ARRAY_AGG | ARRAY_AGG(col) | Collects the values of a group into an array | p
+STDDEV | STDDEV(col) | Standard deviation | pmod
+STDEV | STDEV(col) | Standard deviation | s
+VARIANCE | VARIANCE(col) | Statistical variance | pmod
+VAR | VAR(col) | Statistical variance | s
+BOOL_AND | BOOL_AND(condition) | TRUE when the condition is true for every row | p
+#String
+CONCAT | CONCAT(a, b, ...) | Joins strings together | pmsod
+CONCAT_WS | CONCAT_WS(sep, a, b, ...) | Joins strings with a separator | pms
+LENGTH | LENGTH(s) | Number of characters | pmlod
+LEN | LEN(s) | Number of characters (ignores trailing spaces) | s
+UPPER | UPPER(s) | Converts to upper case
+LOWER | LOWER(s) | Converts to lower case
+INITCAP | INITCAP(s) | Capitalises the first letter of each word | pod
+TRIM | TRIM(s) | Removes spaces from both ends
+LTRIM | LTRIM(s) | Removes leading spaces
+RTRIM | RTRIM(s) | Removes trailing spaces
+SUBSTRING | SUBSTRING(s, start, len) | Extracts part of a string (1-based) | pmsd
+SUBSTR | SUBSTR(s, start, len) | Extracts part of a string (1-based) | pmlod
+LEFT | LEFT(s, n) | First n characters | pmsd
+RIGHT | RIGHT(s, n) | Last n characters | pmsd
+REPLACE | REPLACE(s, find, replacement) | Replaces every occurrence of a substring
+POSITION | POSITION(sub IN s) | Position of a substring; 0 when absent | pmd
+INSTR | INSTR(s, sub) | Position of a substring; 0 when absent | mlod
+CHARINDEX | CHARINDEX(sub, s) | Position of a substring; 0 when absent | s
+LPAD | LPAD(s, len, pad) | Pads on the left up to a length | pmod
+RPAD | RPAD(s, len, pad) | Pads on the right up to a length | pmod
+REVERSE | REVERSE(s) | Reverses the characters | pmsd
+REPEAT | REPEAT(s, n) | Repeats a string n times | pmd
+REPLICATE | REPLICATE(s, n) | Repeats a string n times | s
+TRANSLATE | TRANSLATE(s, from_chars, to_chars) | Maps characters one-to-one | psod
+SPLIT_PART | SPLIT_PART(s, delimiter, n) | Returns the n-th piece of a delimited string | p
+REGEXP_REPLACE | REGEXP_REPLACE(s, pattern, replacement) | Regular-expression replace | pmod
+REGEXP_LIKE | REGEXP_LIKE(s, pattern) | TRUE when the text matches the pattern (PostgreSQL: s ~ pattern) | mod
+ASCII | ASCII(s) | Numeric code of the first character | pmsod
+CHR | CHR(n) | Character for a numeric code | pod
+FORMAT | FORMAT(value, format) | Formats numbers or dates as text | ms
+#Numeric
+ABS | ABS(x) | Absolute value
+ROUND | ROUND(x, places) | Rounds to a number of decimals
+CEIL | CEIL(x) / CEILING(x) | Smallest integer greater than or equal to x
+FLOOR | FLOOR(x) | Largest integer less than or equal to x
+TRUNC | TRUNC(x, places) | Cuts decimals without rounding | pod
+TRUNCATE | TRUNCATE(x, places) | Cuts decimals without rounding | m
+MOD | MOD(a, b) | Remainder of a / b (SQL Server: a % b) | pmlod
+POWER | POWER(x, y) | x raised to the power y | pmsod
+SQRT | SQRT(x) | Square root | pmsod
+EXP | EXP(x) | e raised to x | pmsod
+LN | LN(x) | Natural logarithm | pmod
+LOG | LOG(x) | Logarithm; base differs by database | pmsod
+SIGN | SIGN(x) | -1, 0 or 1 | pmsod
+RANDOM | RANDOM() | Random number | pl
+RAND | RAND() | Random number between 0 and 1 | ms
+GREATEST | GREATEST(a, b, ...) | Largest of several values | pmsod
+LEAST | LEAST(a, b, ...) | Smallest of several values | pmsod
+PI | PI() | The constant pi | pmsd
+#Date and time
+CURRENT_DATE | CURRENT_DATE | Today's date | pmlod
+CURRENT_TIMESTAMP | CURRENT_TIMESTAMP | Current date and time
+NOW | NOW() | Current date and time | pm
+GETDATE | GETDATE() | Current date and time | s
+SYSDATE | SYSDATE | Current date and time | o
+DATE_TRUNC | DATE_TRUNC('month', ts) | Rounds a timestamp down to a unit | p
+EXTRACT | EXTRACT(YEAR FROM d) | Pulls out a part such as YEAR, MONTH or DAY | pmod
+DATEPART | DATEPART(year, d) | Pulls out a part of a date | s
+DATEDIFF | DATEDIFF(unit, start, end) | Difference between dates (MySQL: DATEDIFF(end, start) in days) | ms
+DATEADD | DATEADD(day, n, d) | Adds an interval to a date | s
+DATE_ADD | DATE_ADD(d, INTERVAL n DAY) | Adds an interval to a date | m
+DATE_SUB | DATE_SUB(d, INTERVAL n DAY) | Subtracts an interval from a date | m
+AGE | AGE(later, earlier) | Interval between two timestamps | p
+TO_CHAR | TO_CHAR(d, 'YYYY-MM-DD') | Formats a date or number as text | pod
+TO_DATE | TO_DATE(s, 'YYYY-MM-DD') | Parses text into a date | pod
+STRFTIME | STRFTIME('%Y-%m', d) | Formats a date as text | l
+DATE_FORMAT | DATE_FORMAT(d, '%Y-%m-%d') | Formats a date as text | m
+EOMONTH | EOMONTH(d) | Last day of the month | s
+LAST_DAY | LAST_DAY(d) | Last day of the month | mod
+ADD_MONTHS | ADD_MONTHS(d, n) | Adds months to a date | od
+MONTHS_BETWEEN | MONTHS_BETWEEN(a, b) | Number of months between two dates | od
+YEAR | YEAR(d), MONTH(d), DAY(d) | Returns that part of a date | msd
+#Conditional and NULL
+CASE | CASE WHEN cond THEN x ELSE y END | If / else logic inside a query
+COALESCE | COALESCE(a, b, ...) | First value that is not NULL
+NULLIF | NULLIF(a, b) | NULL when a equals b; avoids division by zero
+IFNULL | IFNULL(a, b) | Replacement when a is NULL | ml
+ISNULL | ISNULL(a, b) | Replacement when a is NULL | s
+NVL | NVL(a, b) | Replacement when a is NULL | od
+NVL2 | NVL2(x, if_not_null, if_null) | Chooses by whether x is NULL | od
+IIF | IIF(cond, a, b) | Inline if / else | sl
+IF | IF(cond, a, b) | Inline if / else | m
+DECODE | DECODE(x, match, result, ..., default) | Value-to-value mapping | od
+#Window
+ROW_NUMBER | ROW_NUMBER() OVER (PARTITION BY c ORDER BY c) | Unique sequence number per partition
+RANK | RANK() OVER (ORDER BY c) | Rank with gaps after ties
+DENSE_RANK | DENSE_RANK() OVER (ORDER BY c) | Rank without gaps
+NTILE | NTILE(n) OVER (ORDER BY c) | Splits rows into n equal buckets
+LAG | LAG(col, n, default) OVER (ORDER BY c) | Value from n rows before
+LEAD | LEAD(col, n, default) OVER (ORDER BY c) | Value from n rows after
+FIRST_VALUE | FIRST_VALUE(col) OVER (...) | First value in the window
+LAST_VALUE | LAST_VALUE(col) OVER (...) | Last value in the window
+NTH_VALUE | NTH_VALUE(col, n) OVER (...) | n-th value in the window | pmlod
+CUME_DIST | CUME_DIST() OVER (ORDER BY c) | Cumulative distribution (0 to 1)
+PERCENT_RANK | PERCENT_RANK() OVER (ORDER BY c) | Relative rank (0 to 1)
+SUM OVER | SUM(col) OVER (PARTITION BY c ORDER BY c) | Running or per-group total; works with any aggregate
+#Type conversion
+CAST | CAST(x AS type) | Converts a value to another type
+CONVERT | CONVERT(type, x) | Converts a value to another type (MySQL: CONVERT(x, type)) | ms
+TRY_CAST | TRY_CAST(x AS type) | Like CAST but returns NULL on failure | s
+TO_NUMBER | TO_NUMBER(s) | Parses text into a number | pod
+#JSON
+JSON_EXTRACT | JSON_EXTRACT(doc, '$.key') | Reads a value from a JSON document | ml
+JSON_VALUE | JSON_VALUE(doc, '$.key') | Reads a scalar from JSON | mso
+JSON_QUERY | JSON_QUERY(doc, '$.key') | Reads an object or array from JSON | s
+OPENJSON | OPENJSON(doc) | Turns JSON into rows | s
+JSON_OBJECT | JSON_OBJECT('k', v, ...) | Builds a JSON object | mol
+JSONB_BUILD_OBJECT | JSONB_BUILD_OBJECT('k', v, ...) | Builds a JSON object | p
+JSON_ARRAYAGG | JSON_ARRAYAGG(col) | Aggregates values into a JSON array | mo
+JSON_EACH | JSON_EACH(doc) | Turns a JSON object or array into rows | l
+->> | col ->> 'key' | Reads a JSON field as text | pml
+#Predicates and utilities
+EXISTS | EXISTS (SELECT 1 ...) | TRUE when the subquery returns any row
+IN | col IN (a, b, ...) | Matches any value in a list or subquery
+BETWEEN | col BETWEEN a AND b | Inclusive range test
+LIKE | col LIKE 'ab%' | Text pattern: % any text, _ one character
+GEN_RANDOM_UUID | GEN_RANDOM_UUID() | Random UUID | p
+UUID | UUID() | Random UUID | m
+NEWID | NEWID() | Random unique identifier | s`;
+const HBL={p:'PG',m:'MySQL',s:'SQL Server',l:'SQLite',o:'Oracle',d:'Db2'},HBD={postgres:'p',mysql:'m',sqlserver:'s',sqlite:'l',oracle:'o',db2:'d'};
+const HBX=(()=>{let c='';return HB.split('\n').flatMap(l=>{l=l.trim();if(!l)return[];if(l[0]==='#'){c=l.slice(1);return[]}const[n,s,u,d]=l.split(' | ');return[{c,n,s,u,d:d||'pmslod'}]})})();
+function handbookPage(){state.hb=state.hb||{q:'',c:'All'};const cats=['All',...new Set(HBX.map(x=>x.c))];
+ return `<div class="card"><div class="field" style="margin:0"><label>Search by name, syntax or purpose</label><input id="hbQ" value="${esc(state.hb.q)}" placeholder="e.g. date, round, null, rank"></div><div class="chips" style="margin-top:10px">${cats.map(c=>`<span class="chip ex hb-c" data-c="${esc(c)}" style="${c===state.hb.c?'border-color:var(--accent);color:var(--accent2)':''}">${esc(c)}</span>`).join('')}</div><div class="field-hint" id="hbCount"></div></div><div id="hbList"></div>`}
+function hbList(){const h=state.hb,q=h.q.toLowerCase(),me=HBD[state.dialect],r=HBX.filter(x=>(h.c==='All'||x.c===h.c)&&(!q||(x.n+' '+x.s+' '+x.u).toLowerCase().includes(q)));
+ $('#hbCount').textContent=`${r.length} of ${HBX.length} entries · dimmed entries are not available in the selected dialect`;
+ $('#hbList').innerHTML=r.map(x=>`<div class="card" style="margin-bottom:8px;${x.d.includes(me)?'':'opacity:.5'}"><div class="row" style="align-items:center"><b style="color:var(--accent);flex:0 0 auto">${esc(x.n)}</b><span class="small muted" style="flex:1">${esc(x.c)}</span><span class="chips" style="flex:0 0 auto">${[...x.d].map(k=>`<span class="chip" style="${k===me?'border-color:var(--accent)':''}">${HBL[k]}</span>`).join('')}</span></div><pre class="code" style="min-height:0;margin:8px 0;padding:8px">${esc(x.s)}</pre><div class="row" style="align-items:center"><span class="small">${esc(x.u)}</span><button class="small hb-copy" data-s="${esc(x.s)}" style="flex:0">Copy</button></div></div>`).join('')||'<div class="empty">No matching entry.</div>'}
+function hbBind(){if(state.page!=='handbook'||!$('#hbList'))return;hbList();$('#hbQ').oninput=e=>{state.hb.q=e.target.value;hbList()};$$('.hb-c').forEach(c=>c.onclick=()=>{state.hb.c=c.dataset.c;renderPage()});
+ $('#hbList').onclick=e=>{const b=e.target.closest('.hb-copy');if(!b)return;navigator.clipboard?.writeText(b.dataset.s);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)}}
+$('#dialect').addEventListener('change',()=>{if(state.page==='handbook')hbList()});
+function aboutPage(){return `<div class="card"><h3>◈ SchemaFlowSQL Studio</h3><p style="margin:0 0 10px">Beginner-friendly, guided data exploration. A browser-based SQL workspace that turns plain-English instructions and visual builders into SQL, using the structure of your own imported database.</p><div class="list"><div class="list-item"><span class="muted">Created by</span><b>Austin</b></div><div class="list-item"><span class="muted">Runs</span><span>Entirely in your browser — no data leaves your device</span></div><div class="list-item"><span class="muted">Databases</span><span>PostgreSQL · MySQL · SQL Server · SQLite · Oracle · Db2</span></div></div></div><div class="card"><h3>What's inside</h3><div class="chips"><span class="chip">Natural language SQL</span><span class="chip">Query Builder (JOINs + nested CASE)</span><span class="chip">Schema-aware suggestions</span><span class="chip">SQL Handbook</span><span class="chip">Schema import</span><span class="chip">Light / dark themes</span></div><p class="footer-note">© ${new Date().getFullYear()} DataPilot. All rights reserved by its creators.</p></div>`}
+/* ===== DataPilot: Guided Explorer ===== */
+const KB={text:'abc',num:'123',date:'date',bool:'T/F'},GT=[['show','Show all rows'],['filter','Filter rows'],['count','Count rows'],['group','Count per group'],['agg','Average / sum / min / max'],['top','Top N'],['date','Date range']],GO=['is','is not','greater than','less than','at least','at most','starts with','ends with','contains','is empty'],GW=['today','yesterday','last week','last month','last year','this month','this year','last 30 days'];
+const gdVal=v=>/^\$?\d/.test(v)?v:'"'+v+'"';
+function gSentence(g){const t=g.table,c=g.col;switch(g.type){case 'show':return `show ${t}`;case 'filter':return g.op==='is empty'?`${t} with no ${c}`:`${t} where ${c} ${g.op} ${gdVal(g.val||'')}`;case 'count':return `count ${t}`;case 'group':return `count ${t} per ${c}`;case 'agg':return `${g.agg} ${c} of ${t}`;case 'top':return `top ${g.n||10} ${t} sorted by ${c} descending`;default:return `${t} ${c} ${g.when}`}}
+function gExplain(g){const t=g.table,c=g.col;return{show:`Shows every row in ${t}.`,filter:g.op==='is empty'?`Finds rows in ${t} where ${c} has no value.`:`Keeps only rows in ${t} where ${c} ${g.op} ${g.val||'…'}.`,count:`Counts how many rows ${t} has.`,group:`Groups ${t} by ${c} and counts the rows in each group.`,agg:`Calculates the ${g.agg} of ${c} across ${t}.`,top:`Sorts ${t} by ${c} (highest first) and keeps the first ${g.n||10}.`,date:`Keeps rows in ${t} whose ${c} falls ${g.when}.`}[g.type]}
+function gSuggest(t,I){const ok=c=>!c.key&&!/_id$/.test(c.name),tx=t.cols.filter(c=>c.kind==='text'&&ok(c)),nu=t.cols.filter(c=>c.kind==='num'&&ok(c)),dt=t.cols.filter(c=>c.kind==='date'),rel=related(t,I).map(o=>o.cols.find(c=>c.kind==='text'&&ok(c))).filter(Boolean),s=[`show ${t.name}`,`count ${t.name}`];
+ if(tx[0])s.push(`count ${t.name} per ${tx[0].name}`);if(rel[0])s.push(`count ${t.name} per ${rel[0].name}`);if(nu[0])s.push(`average ${nu[0].name} of ${t.name}`,`top 10 ${t.name} sorted by ${nu[0].name} descending`);if(dt[0])s.push(`${t.name} ${dt[0].name} last month`);return s}
+function gdRun(text){state.nlText=text;state.plan=interpret(text);state.tab='natural';setPage('workspace')}
+function guidedPage(){const I=idx(),sc=schema();if(!I.length)return '<div class="card"><div class="empty">Import or create a schema to start exploring.</div></div>';
+ let g=state.gd;if(!g||g.sid!==sc.id||!I.some(t=>t.name===g.table))g=state.gd={sid:sc.id,table:I[0].name,type:'show',col:'',op:'is',val:'',n:'10',agg:'average',when:'last month'};
+ const t=I.find(x=>x.name===g.table),rows=Array.isArray(state.results?.[t.name])?state.results[t.name]:[],want={group:['text','bool','date'],agg:['num'],top:['num','date'],date:['date']}[g.type];let cs=want?t.cols.filter(c=>want.includes(c.kind)):t.cols;if(!cs.length)cs=t.cols;if(!cs.some(c=>c.name===g.col))g.col=cs[0]?.name||'';
+ const sample=c=>{const r=rows.slice(0,200).map(x=>x&&typeof x==='object'?x[c.name]:null).filter(v=>v!=null&&v!=='');return[...new Set(r)].slice(0,3).join(', ')},rels=(sc.relations||[]).filter(r=>r[0]===t.name||r[2]===t.name),sel=(f,list,v)=>`<select data-f="${f}">${list.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select>`,sent=gSentence(g),needVal=g.type==='filter'&&g.op!=='is empty'&&!g.val;
+ return `<div id="gdRoot"><div class="notice">New here? <b>1)</b> pick a table, <b>2)</b> read what's inside it, <b>3)</b> choose a question. SchemaFlowshows how it understood you before any SQL is produced.</div>
+ <div class="card"><h3>Step 1 · Pick a table</h3><div class="chips">${I.map(x=>`<span class="chip ex gd-t" data-t="${esc(x.name)}" style="${x.name===g.table?'border-color:var(--accent);color:var(--accent2)':''}">${esc(x.name)} · ${x.cols.length} cols</span>`).join('')}</div></div>
+ <div class="card"><h3>Step 2 · What's inside <span class="muted">${esc(t.name)}</span></h3>${t.cols.map(c=>`<div class="list-item"><span><b>${esc(c.name)}</b> <span class="chip">${KB[c.kind]}</span>${c.key||/_id$/.test(c.name)?' <span class="chip">🔑 key</span>':''}</span><span class="muted small">${esc(c.type)}${sample(c)?' · e.g. '+esc(sample(c)):''}</span></div>`).join('')}${rels.length?`<div class="field-hint" style="margin-top:8px">Connected tables: ${rels.map(r=>esc(`${r[0]}.${r[1]} → ${r[2]}.${r[3]}`)).join(' · ')}</div>`:''}</div>
+ <div class="card"><h3>Step 3 · Ask a question</h3><div class="field-hint" style="margin:0 0 6px">Suggested for ${esc(t.name)} (click to review):</div><div class="chips">${gSuggest(t,I).map(q=>`<span class="chip ex gd-s" data-q="${esc(q)}">${esc(q)}</span>`).join('')}</div>
+ <div class="field" style="margin-top:14px"><label>Or build your own</label><div class="row">${sel('type',GT.map(x=>x[1]),GT.find(x=>x[0]===g.type)[1])}${g.type==='show'||g.type==='count'?'':`<select data-f="col">${cs.map(c=>`<option ${c.name===g.col?'selected':''}>${esc(c.name)}</option>`).join('')}</select>`}${g.type==='filter'?sel('op',GO,g.op)+(g.op==='is empty'?'':`<input data-f="val" value="${esc(g.val)}" placeholder="value">`):''}${g.type==='agg'?sel('agg',['average','sum','minimum','maximum'],g.agg):''}${g.type==='top'?`<input data-f="n" value="${esc(g.n)}" style="max-width:80px" placeholder="N">`:''}${g.type==='date'?sel('when',GW,g.when):''}</div></div>
+ <div class="list-item" style="display:block"><div class="small muted">Your question</div><b id="gdSent">${esc(sent)}</b><div class="small" id="gdWhy" style="margin-top:4px">${esc(gExplain(g))}</div></div><div class="toolbar" style="margin-top:12px"><button class="primary" id="gdGo" ${needVal?'disabled':''}>Review &amp; generate SQL</button></div></div></div>`}
+function gdBind(){const r=$('#gdRoot');if(!r)return;const g=state.gd,key={'Show all rows':'show','Filter rows':'filter','Count rows':'count','Count per group':'group','Average / sum / min / max':'agg','Top N':'top','Date range':'date'};
+ const upd=()=>{$('#gdSent').textContent=gSentence(g);$('#gdWhy').textContent=gExplain(g);$('#gdGo').disabled=g.type==='filter'&&g.op!=='is empty'&&!g.val};
+ r.onclick=e=>{const a=e.target.closest('.gd-t,.gd-s,#gdGo');if(!a)return;if(a.classList.contains('gd-t')){g.table=a.dataset.t;g.col='';renderPage()}else if(a.classList.contains('gd-s'))gdRun(a.dataset.q);else if(!a.disabled)gdRun(gSentence(g))};
+ r.oninput=e=>{const t=e.target;if(t.matches('input')){g[t.dataset.f]=t.value;upd()}};
+ r.onchange=e=>{const t=e.target;if(!t.matches('select'))return;g[t.dataset.f]=t.dataset.f==='type'?key[t.value]:t.value;if(t.dataset.f==='type')g.col='';renderPage()}}
+function qfLoad(){try{const a=JSON.parse(localStorage.getItem('qfConnections')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('qfTheme',t)}catch(e){}const b=$('#themeBtn');if(b)b.textContent=t==='light'?'☾ Dark':'☀ Light'}
+(()=>{let t='dark';try{t=localStorage.getItem('qfTheme')||'dark'}catch(e){}setTheme(t==='light'?'light':'dark');$('#themeBtn').onclick=()=>setTheme(document.documentElement.dataset.theme==='light'?'dark':'light')})();
+refreshSchemaSelect();renderPage();
+</script>
+</body>
+</html>

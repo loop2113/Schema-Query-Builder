@@ -4,7 +4,7 @@
 
 A single-file, browser-based SQL workspace. Describe what you want in plain English, or use the visual builders, and DataPilot generates SQL from the structure of **your own imported database**.
 
-Created by Austin & team.
+Created by Austin.
 
 - **No install, no server.** Open `datapilot_sql_studio.html` in a modern browser.
 - **Local only.** Everything runs in your browser; no data is uploaded anywhere.
@@ -151,16 +151,6 @@ Known limit syntax issues are listed under **Known limitations** below.
 
 ---
 
-## Testing
-
-```
-node tests/qa.js
-```
-
-Runs 87 automated checks (natural language, schema independence, CASE/JOIN generation, dialects, security, import, performance) and writes `tests/qa-results.json`. See `QA_REPORT.md` for the audit and the open defect list.
-
----
-
 ## Known limitations
 
 These come from a code audit and are planned improvements:
@@ -211,4 +201,4 @@ README.md                    This document
 
 ## Credits
 
-Created by Austin & team.
+Created by Austin.
